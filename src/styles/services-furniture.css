@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Services — Section 06: 04 Furniture
+   Magazine-inspired catalogue presentation on a rich espresso canvas:
+   elegant serif type, large warm-timber photography staggered across the
+   grid with numbered captions. Presentation only — no cart, prices or
+   shopping functionality.
+   ========================================================================== */
+
+.svc-furniture {
+  position: relative;
+  padding: clamp(50px, 6vw, 96px) 0 clamp(58px, 6.6vw, 106px);
+  background:
+    radial-gradient(72% 62% at 0% 100%, rgba(146, 84, 44, 0.3) 0%, rgba(146, 84, 44, 0) 62%),
+    linear-gradient(180deg, #241a13 0%, #1d1510 54%, #171009 100%);
+  color: var(--cream);
+  overflow: clip;
+}
+
+.svc-furniture__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.34fr) minmax(0, 0.66fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: end;
+  margin-top: clamp(26px, 3.2vw, 50px);
+}
+
+.svc-furniture__title {
+  font-family: var(--serif);
+  font-weight: 312;
+  font-size: clamp(3.3rem, 8.2vw, 8rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: #f5efe4;
+}
+
+.svc-furniture__name {
+  display: block;
+}
+
+.svc-furniture__em {
+  display: block;
+  margin-top: clamp(10px, 1.1vw, 16px);
+  margin-left: clamp(18px, 6vw, 104px);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.9vw, 3.7rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  color: rgba(242, 236, 225, 0.86);
+}
+
+.svc-furniture__copy {
+  max-width: 38ch;
+  font-size: clamp(14.5px, 1.06vw, 15.5px);
+  line-height: 1.72;
+  color: rgba(242, 236, 225, 0.84);
+}
+
+.svc-furniture__aside .cta-link {
+  margin-top: clamp(20px, 2.2vw, 30px);
+}
+
+/* Staggered catalogue gallery ---------------------------------------------- */
+
+.svc-furniture__gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(14px, 1.8vw, 28px);
+  margin-top: clamp(30px, 3.6vw, 56px);
+}
+
+.svc-furniture__piece {
+  align-self: start;
+  margin: 0;
+}
+
+.svc-furniture__piece--1 {
+  grid-column: 1 / 8;
+  grid-row: 1;
+}
+
+.svc-furniture__piece--2 {
+  grid-column: 9 / 13;
+  grid-row: 1;
+  margin-top: clamp(56px, 8vw, 128px);
+}
+
+.svc-furniture__piece--3 {
+  grid-column: 3 / 13;
+  grid-row: 2;
+  margin-top: clamp(28px, 3.6vw, 58px);
+}
+
+.svc-furniture__photo {
+  background: #2a2119;
+}
+
+.svc-furniture__piece--1 .svc-furniture__photo {
+  aspect-ratio: 13 / 10;
+}
+
+.svc-furniture__piece--1 .svc-furniture__photo img {
+  object-position: 50% 52%;
+}
+
+.svc-furniture__piece--2 .svc-furniture__photo {
+  aspect-ratio: 4 / 4.9;
+}
+
+.svc-furniture__piece--2 .svc-furniture__photo img {
+  object-position: 46% 50%;
+}
+
+.svc-furniture__piece--3 .svc-furniture__photo {
+  aspect-ratio: 16 / 8.7;
+}
+
+.svc-furniture__piece--3 .svc-furniture__photo img {
+  object-position: 50% 46%;
+}
+
+/* Numbered catalogue captions ------------------------------------------------ */
+
+.svc-furniture__cap {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  margin-top: 13px;
+}
+
+.svc-furniture__cap-num {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  color: var(--svc-red-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.svc-furniture__cap-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.svc-furniture__cap-title {
+  font-family: var(--serif);
+  font-weight: 335;
+  font-size: clamp(1.02rem, 1.22vw, 1.2rem);
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  color: #f5efe4;
+}
+
+.svc-furniture__cap-sub {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--svc-cream-soft);
+}
+
+/* Tablet (641–1040px) -------------------------------------------------------- */
+
+@media (max-width: 1040px) {
+  .svc-furniture__head {
+    grid-template-columns: 1fr;
+    gap: clamp(18px, 2.6vw, 26px);
+    align-items: start;
+  }
+
+  .svc-furniture__title {
+    font-size: clamp(3.1rem, 9vw, 6.2rem);
+  }
+
+  .svc-furniture__aside {
+    max-width: 560px;
+  }
+
+  .svc-furniture__copy {
+    max-width: 54ch;
+  }
+
+  .svc-furniture__piece--1 {
+    grid-column: 1 / 8;
+  }
+
+  .svc-furniture__piece--2 {
+    grid-column: 8 / 13;
+    margin-top: clamp(36px, 5.5vw, 64px);
+  }
+
+  .svc-furniture__piece--2 .svc-furniture__photo {
+    aspect-ratio: 4 / 4.5;
+  }
+
+  .svc-furniture__piece--3 {
+    grid-column: 1 / 11;
+    margin-top: clamp(24px, 3vw, 38px);
+  }
+
+  .svc-furniture__piece--3 .svc-furniture__photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Mobile (≤640px) ------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .svc-furniture {
+    padding: 42px 0 48px;
+  }
+
+  .svc-furniture__head {
+    margin-top: 22px;
+    gap: 18px;
+  }
+
+  .svc-furniture__title {
+    font-size: clamp(2.9rem, 13.8vw, 3.9rem);
+    line-height: 0.9;
+  }
+
+  .svc-furniture__em {
+    margin-top: 8px;
+    margin-left: 14px;
+    font-size: clamp(1.5rem, 7.2vw, 2rem);
+  }
+
+  .svc-furniture__copy {
+    max-width: 44ch;
+    font-size: 14px;
+    line-height: 1.66;
+  }
+
+  .svc-furniture__aside .cta-link {
+    margin-top: 20px;
+  }
+
+  .svc-furniture__gallery {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+  }
+
+  .svc-furniture__piece {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .svc-furniture__piece--1 {
+    margin-top: 0;
+  }
+
+  .svc-furniture__piece--1 .svc-furniture__photo {
+    aspect-ratio: 4 / 3.15;
+  }
+
+  .svc-furniture__piece--2 .svc-furniture__photo {
+    aspect-ratio: 1 / 1.02;
+  }
+
+  .svc-furniture__piece--2 .svc-furniture__photo img {
+    object-position: 50% 46%;
+  }
+
+  .svc-furniture__piece--3 .svc-furniture__photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .svc-furniture__cap {
+    gap: 11px;
+    margin-top: 11px;
+  }
+
+  .svc-furniture__cap-num {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .svc-furniture__cap-title {
+    font-size: 1.02rem;
+  }
+
+  .svc-furniture__cap-sub {
+    font-size: 9.5px;
+    letter-spacing: 0.13em;
+  }
+}

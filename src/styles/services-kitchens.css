@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Services — Section 03: 01 Kitchens
+   Warm, earthy editorial styling: oversized expressive serif with an italic
+   second line, an asymmetrical pair of photographs (portrait secondary
+   overlapping the large main image) and a small two-photo detail strip.
+   ========================================================================== */
+
+.svc-kitchens {
+  position: relative;
+  padding: clamp(50px, 6vw, 96px) 0 clamp(58px, 6.6vw, 108px);
+  background:
+    radial-gradient(75% 55% at 100% 0%, rgba(214, 194, 163, 0.55) 0%, rgba(214, 194, 163, 0) 62%),
+    linear-gradient(180deg, #eee4d4 0%, #ebe0ce 48%, #e7dac6 100%);
+  color: var(--ink);
+  overflow: clip;
+}
+
+.svc-kitchens__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(14px, 1.7vw, 28px);
+  margin-top: clamp(26px, 3.2vw, 50px);
+}
+
+.svc-kitchens__title {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  font-family: var(--serif);
+  font-weight: 315;
+  font-size: clamp(3.5rem, 8.6vw, 8.6rem);
+  line-height: 0.86;
+  letter-spacing: -0.042em;
+  color: var(--ink);
+}
+
+.svc-kitchens__name {
+  display: block;
+}
+
+.svc-kitchens__em {
+  display: block;
+  margin-top: clamp(10px, 1.1vw, 18px);
+  margin-left: clamp(20px, 8vw, 140px);
+  font-weight: 300;
+  font-size: clamp(2rem, 4.7vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.svc-kitchens__aside {
+  grid-column: 9 / 13;
+  grid-row: 1;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(14px, 1.5vw, 22px);
+  padding-bottom: clamp(6px, 0.9vw, 16px);
+}
+
+.svc-kitchens__copy {
+  max-width: 36ch;
+  font-size: clamp(14px, 1.04vw, 15.5px);
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+.svc-kitchens__main {
+  grid-column: 4 / 13;
+  grid-row: 2;
+  margin-top: clamp(26px, 3.4vw, 54px);
+}
+
+.svc-kitchens__main-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.svc-kitchens__main-photo img {
+  object-position: 50% 52%;
+}
+
+.svc-kitchens__secondary {
+  grid-column: 1 / 5;
+  grid-row: 2;
+  z-index: 1;
+  align-self: start;
+  margin-top: clamp(92px, 12.5vw, 196px);
+}
+
+.svc-kitchens__secondary-photo {
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 0 0 clamp(8px, 0.9vw, 14px) #ecdfcc, 0 34px 60px -42px rgba(25, 22, 19, 0.55);
+}
+
+.svc-kitchens__secondary-photo img {
+  object-position: 58% 50%;
+}
+
+.svc-kitchens__details {
+  grid-column: 8 / 13;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  margin-top: clamp(22px, 2.6vw, 38px);
+}
+
+.svc-kitchens__detail {
+  margin: 0;
+}
+
+.svc-kitchens__detail-photo {
+  aspect-ratio: 4 / 3;
+  background: #d9c9b3;
+}
+
+.svc-kitchens__detail-photo img {
+  object-position: 50% 52%;
+}
+
+/* Tablet (641–1040px) ----------------------------------------------------- */
+
+@media (max-width: 1040px) {
+  .svc-kitchens__title {
+    grid-column: 1 / 13;
+    grid-row: 1;
+    font-size: clamp(3.2rem, 9vw, 6rem);
+  }
+
+  .svc-kitchens__aside {
+    grid-column: 1 / 9;
+    grid-row: 2;
+    align-self: start;
+    gap: 15px;
+    margin-top: clamp(18px, 2.8vw, 28px);
+    max-width: 560px;
+    padding-bottom: 0;
+  }
+
+  .svc-kitchens__main {
+    grid-column: 4 / 13;
+    grid-row: 3;
+    margin-top: clamp(24px, 3.8vw, 40px);
+  }
+
+  .svc-kitchens__secondary {
+    grid-column: 1 / 5;
+    grid-row: 3;
+    margin-top: clamp(74px, 13vw, 124px);
+  }
+
+  .svc-kitchens__details {
+    grid-column: 6 / 13;
+    grid-row: 4;
+    margin-top: clamp(20px, 3vw, 32px);
+  }
+}
+
+/* Mobile (≤640px) --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .svc-kitchens {
+    padding: 42px 0 48px;
+  }
+
+  .svc-kitchens__grid {
+    display: flex;
+    flex-direction: column;
+    margin-top: 22px;
+  }
+
+  .svc-kitchens__title {
+    order: 1;
+    font-size: clamp(2.95rem, 14.8vw, 4.1rem);
+    line-height: 0.9;
+  }
+
+  .svc-kitchens__em {
+    margin-top: 8px;
+    margin-left: 18px;
+    font-size: clamp(1.65rem, 8vw, 2.25rem);
+  }
+
+  .svc-kitchens__aside {
+    order: 2;
+    margin-top: 20px;
+    max-width: none;
+    gap: 15px;
+  }
+
+  .svc-kitchens__copy {
+    max-width: 44ch;
+    font-size: 14px;
+    line-height: 1.64;
+  }
+
+  .svc-kitchens__main {
+    order: 3;
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .svc-kitchens__main-photo {
+    aspect-ratio: 4 / 3.1;
+  }
+
+  .svc-kitchens__secondary {
+    order: 4;
+    width: 76%;
+    margin-top: 24px;
+    margin-left: auto;
+  }
+
+  .svc-kitchens__secondary-photo {
+    aspect-ratio: 4 / 4.5;
+    box-shadow: none;
+  }
+
+  .svc-kitchens__details {
+    order: 5;
+    margin-top: 26px;
+    gap: 12px;
+  }
+}

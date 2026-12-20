@@ -1,0 +1,18 @@
+{
+  "base_url": "https://www.renocon.biz/",
+  "pages_visited": [
+    "https://www.renocon.biz",
+    "https://www.renocon.biz/",
+    "https://www.renocon.biz/cnc-services",
+    "https://www.renocon.biz/kitchens",
+    "https://www.renocon.biz/office-furniture",
+    "https://www.renocon.biz/pages-sitemap.xml",
+    "https://www.renocon.biz/wardrobes"
+  ],
+  "unique_original_image_urls_found": 47,
+  "new_files_downloaded": 38,
+  "duplicates_skipped_against_first_pass_and_pass2": 0,
+  "small_or_invalid_images_skipped": 9,
+  "manifest_rows": 38,
+  "output_directory": "/home/isaac/renocon-assets-pass2"
+}

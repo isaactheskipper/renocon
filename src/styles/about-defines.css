@@ -1,0 +1,296 @@
+/* ==========================================================================
+   About page — Section 03: What Defines Our Work
+   Charcoal editorial canvas (reference 03): oversized heading + asymmetrical
+   collage pairing one dominant photograph with two supporting images and
+   three numbered principles.
+   ========================================================================== */
+
+.defines {
+  --red-on-dark: #ff7a6e;
+  position: relative;
+  padding: clamp(56px, 7vw, 112px) 0 clamp(60px, 7.4vw, 120px);
+  background:
+    radial-gradient(80% 60% at 88% 0%, #26201a 0%, rgba(38, 32, 26, 0) 60%),
+    var(--charcoal);
+  color: var(--cream);
+  overflow: clip;
+}
+
+.defines__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: clamp(24px, 4.5vw, 76px);
+  align-items: end;
+}
+
+.defines__title {
+  margin-top: clamp(14px, 1.8vw, 24px);
+  font-family: var(--serif);
+  font-weight: 330;
+  font-size: clamp(2.35rem, 5.1vw, 4.85rem);
+  line-height: 1;
+  letter-spacing: -0.028em;
+  color: #f6f1e8;
+}
+
+.defines__title em {
+  font-weight: 300;
+  letter-spacing: -0.022em;
+}
+
+.defines__period {
+  color: var(--red-on-dark);
+}
+
+.defines__intro {
+  max-width: 40ch;
+  padding-bottom: 0.35em;
+  font-size: clamp(14.5px, 1.08vw, 16px);
+  line-height: 1.72;
+  color: rgba(242, 236, 225, 0.74);
+}
+
+/* Asymmetrical collage ---------------------------------------------------- */
+
+.defines__collage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 30px);
+  row-gap: clamp(24px, 3.2vw, 44px);
+  align-items: start;
+  margin-top: clamp(32px, 4.2vw, 60px);
+}
+
+.defines__fig {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(4px, 0.6vw, 8px);
+  background: #211c17;
+  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(242, 236, 225, 0.08);
+}
+
+.defines__fig picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.defines__fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.defines__fig--primary {
+  grid-column: 1 / span 8;
+  grid-row: 1 / span 2;
+  align-self: stretch;
+}
+
+.defines__fig--primary img {
+  object-position: 50% 42%;
+}
+
+.defines__fig--secondary {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+  aspect-ratio: 4 / 3;
+}
+
+.defines__fig--secondary img {
+  object-position: 50% 50%;
+}
+
+.defines__fig--tertiary {
+  grid-column: 5 / span 4;
+  grid-row: 3;
+  aspect-ratio: 5 / 4;
+}
+
+.defines__fig--tertiary img {
+  object-position: 50% 55%;
+}
+
+.defines__item {
+  padding-top: clamp(14px, 1.5vw, 20px);
+  border-top: 1px solid rgba(242, 236, 225, 0.24);
+  transition: border-color 0.35s var(--ease);
+}
+
+.defines__item--1 {
+  grid-column: 9 / span 4;
+  grid-row: 2;
+}
+
+.defines__item--2 {
+  grid-column: 1 / span 4;
+  grid-row: 3;
+}
+
+.defines__item--3 {
+  grid-column: 9 / span 4;
+  grid-row: 3;
+}
+
+.defines__num {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--red-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.defines__num-dash {
+  color: rgba(242, 236, 225, 0.42);
+  letter-spacing: 0;
+}
+
+.defines__name {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-weight: 345;
+  font-size: clamp(1.45rem, 1.95vw, 1.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: #f6f1e8;
+}
+
+.defines__copy {
+  margin-top: 9px;
+  max-width: 34ch;
+  font-size: clamp(13.5px, 1vw, 14.5px);
+  line-height: 1.66;
+  color: rgba(242, 236, 225, 0.72);
+}
+
+@media (hover: hover) {
+  .defines__fig:hover picture {
+    transform: scale(1.035);
+  }
+
+  .defines__item:hover {
+    border-top-color: var(--red-on-dark);
+  }
+}
+
+/* Tablet: two-column collage, text beside supporting photographs ---------- */
+
+@media (max-width: 999px) {
+  .defines__head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .defines__intro {
+    max-width: 52ch;
+    padding-bottom: 0;
+  }
+
+  .defines__collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(16px, 2.6vw, 26px);
+    row-gap: clamp(24px, 3.6vw, 34px);
+  }
+
+  .defines__fig--primary {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    align-self: auto;
+    aspect-ratio: 16 / 9.2;
+  }
+
+  .defines__fig--secondary {
+    grid-column: 2;
+    grid-row: auto;
+    align-self: center;
+  }
+
+  .defines__fig--tertiary {
+    grid-column: 2;
+    grid-row: auto;
+    align-self: center;
+    aspect-ratio: 4 / 3;
+  }
+
+  .defines__item--1,
+  .defines__item--2 {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: center;
+  }
+
+  .defines__item--3 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .defines__item--3 .defines__copy {
+    max-width: 52ch;
+  }
+}
+
+/* Mobile: single-column editorial sequence --------------------------------- */
+
+@media (max-width: 639px) {
+  .defines {
+    padding: 46px 0 52px;
+  }
+
+  .defines__title {
+    font-size: clamp(2.05rem, 9.8vw, 3rem);
+  }
+
+  .defines__collage {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+    margin-top: 30px;
+  }
+
+  .defines__fig--primary,
+  .defines__fig--secondary,
+  .defines__fig--tertiary {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+  }
+
+  .defines__fig--primary {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .defines__fig--secondary,
+  .defines__fig--tertiary {
+    aspect-ratio: 4 / 3;
+  }
+
+  .defines__item--1,
+  .defines__item--2,
+  .defines__item--3 {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+    margin-top: 4px;
+    padding-top: 16px;
+  }
+
+  .defines__item--2,
+  .defines__item--3 {
+    margin-top: 12px;
+  }
+
+  .defines__name {
+    margin-top: 10px;
+    font-size: clamp(1.5rem, 6.4vw, 1.9rem);
+  }
+
+  .defines__copy {
+    max-width: 46ch;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "renocon-homepage-redesign",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Private local homepage redesign concept for Renocon Ltd — not an official website, not for publication.",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
+    "build:pages": "vite build --mode pages",
+    "preview": "vite preview --port 4173 --strictPort",
+    "images": "python3 scripts/optimise_images.py"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

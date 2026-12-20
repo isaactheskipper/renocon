@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Services — Section 08: Closing statement
+   Minimal typography-led closing on warm cream: colophon meta line, one
+   oversized editorial headline with a red full stop and a single prominent
+   START A CONVERSATION ↗ text CTA leading into the shared enquiry footer.
+   No large photograph competes with the statement.
+   ========================================================================== */
+
+.svc-closing {
+  position: relative;
+  padding: clamp(52px, 6.2vw, 100px) 0 clamp(64px, 7.6vw, 116px);
+  background:
+    radial-gradient(66% 72% at 100% 100%, rgba(222, 212, 194, 0.5) 0%, rgba(222, 212, 194, 0) 62%),
+    var(--cream);
+  color: var(--ink);
+  border-top: 1px solid var(--line-soft);
+  overflow: clip;
+}
+
+/* Colophon meta line ---------------------------------------------------------- */
+
+.svc-closing__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  padding-top: clamp(15px, 1.7vw, 21px);
+  border-top: 1px solid var(--line-strong);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.svc-closing__meta span {
+  color: var(--red-deep);
+}
+
+/* Headline --------------------------------------------------------------------- */
+
+.svc-closing__title {
+  margin-top: clamp(36px, 5vw, 78px);
+  font-family: var(--serif);
+  font-weight: 320;
+  font-size: clamp(2.8rem, 7.6vw, 7.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.svc-closing__line {
+  display: block;
+}
+
+.svc-closing__title em {
+  font-weight: 300;
+  letter-spacing: -0.027em;
+}
+
+.svc-closing__period {
+  color: var(--red);
+}
+
+/* Supporting copy + one prominent CTA ------------------------------------------ */
+
+.svc-closing__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 26px 56px;
+  flex-wrap: wrap;
+  margin-top: clamp(30px, 4vw, 60px);
+}
+
+.svc-closing__copy {
+  max-width: 42ch;
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.svc-closing__cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--sans);
+  font-size: clamp(12.5px, 1.15vw, 14.5px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.svc-closing__cta-arrow {
+  display: inline-block;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1;
+  color: var(--red);
+  transition: transform 0.35s var(--ease);
+}
+
+.svc-closing__cta:hover,
+.svc-closing__cta:focus-visible {
+  color: var(--red-deep);
+  border-color: var(--red);
+}
+
+.svc-closing__cta:hover .svc-closing__cta-arrow,
+.svc-closing__cta:focus-visible .svc-closing__cta-arrow {
+  transform: translate(3px, -3px);
+}
+
+.svc-closing__cta:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+/* Tablet (641–1040px) -------------------------------------------------------- */
+
+@media (max-width: 1040px) {
+  .svc-closing__foot {
+    gap: 24px 40px;
+  }
+}
+
+/* Mobile (≤640px) ------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .svc-closing {
+    padding: 42px 0 54px;
+  }
+
+  .svc-closing__meta {
+    gap: 6px 18px;
+    padding-top: 15px;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .svc-closing__title {
+    margin-top: 28px;
+    font-size: clamp(2.45rem, 10.6vw, 3.3rem);
+    line-height: 0.97;
+  }
+
+  .svc-closing__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 26px;
+  }
+
+  .svc-closing__copy {
+    max-width: 44ch;
+    font-size: 14px;
+    line-height: 1.66;
+  }
+
+  .svc-closing__cta {
+    gap: 12px;
+    padding-bottom: 10px;
+    font-size: 12px;
+    letter-spacing: 0.17em;
+  }
+
+  .svc-closing__cta-arrow {
+    font-size: 16px;
+  }
+}

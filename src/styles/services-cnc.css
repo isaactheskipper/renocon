@@ -1,0 +1,331 @@
+/* ==========================================================================
+   Services — Section 05: 03 CNC Services
+   Architectural, technical presentation on Renocon's cream canvas: a faint
+   drafting grid, oversized uppercase DM Sans display type, one wide sculpted
+   panel photograph with a relief-detail inset and three aligned process cells.
+   ========================================================================== */
+
+.svc-cnc {
+  position: relative;
+  padding: clamp(50px, 6vw, 96px) 0 clamp(56px, 6.4vw, 104px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 24%),
+    #f1ece2;
+  color: var(--ink);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.svc-cnc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(25, 22, 19, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 22, 19, 0.04) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%, 100% clamp(72px, 8vw, 118px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  pointer-events: none;
+}
+
+.svc-cnc__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.58fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: end;
+  margin-top: clamp(26px, 3.2vw, 48px);
+}
+
+.svc-cnc__title {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 9.2vw, 9.2rem);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.svc-cnc__word {
+  display: block;
+  position: relative;
+  width: fit-content;
+}
+
+.svc-cnc__word + .svc-cnc__word {
+  margin-left: clamp(22px, 7vw, 140px);
+}
+
+.svc-cnc__tick {
+  display: inline-block;
+  width: clamp(10px, 1.1vw, 16px);
+  height: clamp(10px, 1.1vw, 16px);
+  margin-left: clamp(8px, 1vw, 16px);
+  vertical-align: top;
+  background: var(--red);
+}
+
+.svc-cnc__aside {
+  padding-bottom: clamp(6px, 0.9vw, 12px);
+}
+
+.svc-cnc__em {
+  font-family: var(--serif);
+  font-weight: 320;
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.1vw, 2.05rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.svc-cnc__copy {
+  margin-top: clamp(14px, 1.6vw, 22px);
+  max-width: 40ch;
+  font-size: clamp(14px, 1.04vw, 15.5px);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.svc-cnc__stage {
+  position: relative;
+  margin-top: clamp(28px, 3.4vw, 52px);
+}
+
+.svc-cnc__main-photo {
+  aspect-ratio: 21 / 9;
+  background: #ded4c2;
+}
+
+.svc-cnc__main-photo img {
+  object-position: 50% 46%;
+}
+
+.svc-cnc__figcap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 28px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+.svc-cnc__figcap .svc-caption {
+  margin-top: 0;
+}
+
+.svc-cnc__fignum {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+
+.svc-cnc__detail {
+  position: absolute;
+  left: clamp(16px, 3vw, 44px);
+  bottom: clamp(42px, 4.6vw, 64px);
+  z-index: 2;
+  width: clamp(146px, 17.5vw, 248px);
+  margin: 0;
+  padding: clamp(6px, 0.6vw, 10px);
+  background: #f1ece2;
+  box-shadow: 0 26px 50px -30px rgba(25, 22, 19, 0.6);
+}
+
+.svc-cnc__detail-photo {
+  aspect-ratio: 1 / 1;
+  background: #ded4c2;
+}
+
+.svc-cnc__detail-photo img {
+  object-position: 74% 58%;
+}
+
+.svc-cnc__detail .svc-caption {
+  margin-top: 9px;
+  padding: 0 2px 2px;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  color: var(--ink-soft);
+}
+
+.svc-cnc__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 40px);
+  margin-top: clamp(36px, 4.6vw, 72px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.svc-cnc__step {
+  padding-top: clamp(14px, 1.6vw, 20px);
+  padding-right: clamp(14px, 1.8vw, 28px);
+  border-right: 1px solid var(--line);
+}
+
+.svc-cnc__step:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.svc-cnc__step-num {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  color: var(--red-deep);
+}
+
+.svc-cnc__step-title {
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.svc-cnc__step-copy {
+  margin-top: 8px;
+  max-width: 34ch;
+  font-size: clamp(13.5px, 0.98vw, 14.5px);
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.svc-cnc__foot {
+  margin-top: clamp(24px, 2.8vw, 38px);
+}
+
+/* Tablet (641–1040px) ----------------------------------------------------- */
+
+@media (max-width: 1040px) {
+  .svc-cnc__head {
+    grid-template-columns: 1fr;
+    gap: clamp(18px, 2.6vw, 26px);
+    align-items: start;
+  }
+
+  .svc-cnc__title {
+    font-size: clamp(3.2rem, 9.8vw, 6.6rem);
+  }
+
+  .svc-cnc__aside {
+    max-width: 560px;
+    padding-bottom: 0;
+  }
+
+  .svc-cnc__copy {
+    margin-top: 14px;
+    max-width: 54ch;
+  }
+
+  .svc-cnc__main-photo {
+    aspect-ratio: 16 / 8.4;
+  }
+}
+
+/* Mobile (≤640px) --------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .svc-cnc {
+    padding: 42px 0 48px;
+  }
+
+  .svc-cnc__head {
+    margin-top: 22px;
+    gap: 16px;
+  }
+
+  .svc-cnc__title {
+    font-size: clamp(3rem, 15.2vw, 4.2rem);
+    line-height: 0.86;
+  }
+
+  .svc-cnc__word + .svc-cnc__word {
+    margin-left: 20px;
+  }
+
+  .svc-cnc__em {
+    font-size: 1.35rem;
+  }
+
+  .svc-cnc__copy {
+    font-size: 14px;
+    line-height: 1.64;
+  }
+
+  .svc-cnc__stage {
+    margin-top: 22px;
+  }
+
+  .svc-cnc__main-photo {
+    aspect-ratio: 4 / 3.1;
+  }
+
+  .svc-cnc__figcap {
+    gap: 6px 16px;
+    margin-top: 11px;
+  }
+
+  .svc-cnc__fignum {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .svc-cnc__detail {
+    position: static;
+    width: 58%;
+    margin-top: 18px;
+    margin-left: auto;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .svc-cnc__detail-photo {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .svc-cnc__detail .svc-caption {
+    margin-top: 9px;
+    padding: 0;
+  }
+
+  .svc-cnc__steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 28px;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .svc-cnc__step {
+    padding: 16px 0 17px;
+    border-top: 1px solid var(--line-strong);
+    border-right: 0;
+  }
+
+  .svc-cnc__step-title {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+
+  .svc-cnc__step-copy {
+    max-width: 44ch;
+    font-size: 13.5px;
+  }
+
+  .svc-cnc__foot {
+    margin-top: 22px;
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Renocon Ltd — Spaces crafted with purpose | Homepage redesign concept</title>
+    <meta
+      name="description"
+      content="Private homepage redesign concept for Renocon Ltd — bespoke interiors, joinery, furniture and architectural fit-outs in Nairobi, Kenya."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#171512" />
+    <link rel="icon" type="image/png" href="__APP_BASE__favicon-64.png" />
+    <link rel="apple-touch-icon" href="__APP_BASE__favicon-180.png" />
+    <script>
+      // Keep /about/ and /services/ (with trailing slashes) working with the portable './' build base.
+      // Skipped on the GitHub Pages build (absolute base '/renocon/'), where directory index
+      // files are served and the trailing slash must be preserved.
+      ;(function () {
+        var base = '__APP_BASE__'
+        if (/^\/(?!$)/.test(base)) return
+        if (location.pathname.length > 1 && location.pathname.endsWith('/')) {
+          location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash)
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

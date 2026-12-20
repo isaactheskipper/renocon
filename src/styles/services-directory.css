@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Services — Section 02: Service directory
+   Structured editorial index (not cards): numbered rows, oversized serif
+   names, concise descriptions and circular directional links, separated by
+   fine rules. Whole row is one link.
+   ========================================================================== */
+
+.svc-dir {
+  position: relative;
+  padding: clamp(50px, 6vw, 96px) 0 clamp(54px, 6.2vw, 100px);
+  background:
+    linear-gradient(180deg, rgba(233, 225, 211, 0.42) 0%, rgba(233, 225, 211, 0) 32%),
+    var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--line-soft);
+}
+
+.svc-dir__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 96px);
+  align-items: start;
+}
+
+.svc-dir__head {
+  position: sticky;
+  top: calc(var(--header-h) + var(--frame) + 30px);
+}
+
+.svc-dir__title {
+  margin-top: clamp(18px, 2vw, 30px);
+  font-family: var(--serif);
+  font-weight: 325;
+  font-size: clamp(2.2rem, 3.8vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.svc-dir__title em {
+  font-weight: 300;
+  letter-spacing: -0.022em;
+}
+
+.svc-dir__note {
+  margin-top: clamp(16px, 1.8vw, 24px);
+  max-width: 36ch;
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.svc-dir__list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.svc-dir__row {
+  border-bottom: 1px solid var(--line);
+}
+
+.svc-dir__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(38px, 3.2vw, 52px) minmax(0, 0.86fr) minmax(0, 1.14fr) clamp(36px, 3vw, 44px);
+  align-items: center;
+  column-gap: clamp(12px, 1.8vw, 26px);
+  margin-inline: calc(clamp(8px, 0.9vw, 14px) * -1);
+  padding: clamp(20px, 2.1vw, 30px) clamp(8px, 0.9vw, 14px);
+  border-radius: 2px;
+  transition: background 0.4s var(--ease);
+}
+
+.svc-dir__link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: center top;
+  transition: transform 0.45s var(--ease);
+}
+
+.svc-dir__link:hover,
+.svc-dir__link:focus-visible {
+  background: rgba(233, 225, 211, 0.55);
+}
+
+.svc-dir__link:hover::before,
+.svc-dir__link:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.svc-dir__link:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.svc-dir__num {
+  align-self: start;
+  padding-top: 0.6em;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  color: var(--red-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.svc-dir__name {
+  font-family: var(--serif);
+  font-weight: 335;
+  font-size: clamp(1.55rem, 2.55vw, 2.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.024em;
+  color: var(--ink);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease);
+}
+
+.svc-dir__copy {
+  font-size: clamp(13px, 1vw, 14.5px);
+  line-height: 1.6;
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.svc-dir__arrow {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(36px, 3vw, 44px);
+  height: clamp(36px, 3vw, 44px);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease),
+    border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.svc-dir__link:hover .svc-dir__name,
+.svc-dir__link:focus-visible .svc-dir__name {
+  transform: translateX(6px);
+}
+
+.svc-dir__link:hover .svc-dir__copy,
+.svc-dir__link:focus-visible .svc-dir__copy {
+  color: var(--ink-soft);
+}
+
+.svc-dir__link:hover .svc-dir__arrow,
+.svc-dir__link:focus-visible .svc-dir__arrow {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  transform: translateY(3px);
+}
+
+@media (max-width: 1040px) {
+  .svc-dir__layout {
+    grid-template-columns: 1fr;
+    gap: clamp(26px, 4vw, 40px);
+  }
+
+  .svc-dir__head {
+    position: static;
+    max-width: 620px;
+  }
+
+  .svc-dir__title {
+    font-size: clamp(2.15rem, 4.6vw, 3.3rem);
+  }
+
+  .svc-dir__note {
+    max-width: 52ch;
+  }
+
+  .svc-dir__link {
+    grid-template-columns: 38px minmax(0, 0.8fr) minmax(0, 1.2fr) 40px;
+    column-gap: clamp(12px, 2vw, 20px);
+  }
+
+  .svc-dir__name {
+    font-size: clamp(1.5rem, 3.1vw, 2rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .svc-dir {
+    padding: 44px 0 48px;
+  }
+
+  .svc-dir__title {
+    margin-top: 18px;
+    font-size: clamp(1.95rem, 8.6vw, 2.5rem);
+    line-height: 1.04;
+  }
+
+  .svc-dir__note {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.66;
+  }
+
+  .svc-dir__link {
+    grid-template-columns: minmax(0, 1fr) 38px;
+    grid-template-areas:
+      'num arrow'
+      'name arrow'
+      'copy copy';
+    row-gap: 6px;
+    column-gap: 14px;
+    margin-inline: -6px;
+    padding: 17px 6px 19px;
+  }
+
+  .svc-dir__num {
+    grid-area: num;
+    align-self: center;
+    padding-top: 0;
+    font-size: 10px;
+  }
+
+  .svc-dir__name {
+    grid-area: name;
+    font-size: clamp(1.6rem, 7.2vw, 2.05rem);
+  }
+
+  .svc-dir__copy {
+    grid-area: copy;
+    margin-top: 4px;
+    max-width: 42ch;
+    font-size: 13.5px;
+    line-height: 1.58;
+  }
+
+  .svc-dir__arrow {
+    grid-area: arrow;
+    align-self: center;
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+}
+
+@media (hover: none) {
+  .svc-dir__link:hover .svc-dir__name {
+    transform: none;
+  }
+
+  .svc-dir__link:hover .svc-dir__arrow {
+    transform: none;
+  }
+}

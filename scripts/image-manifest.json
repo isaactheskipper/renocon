@@ -1,0 +1,257 @@
+{
+  "source_root": "~/renocon-assets-pass2",
+  "output_dir": "public/images",
+  "width_tiers": [
+    720,
+    1280,
+    1920
+  ],
+  "webp_quality": 80,
+  "jpeg_quality": 82,
+  "images": [
+    {
+      "slug": "lounge-timber-panelling",
+      "source": "other/f90dc4_2c941539933847bdb77602c26137865c-mv2_d_2387_1936_s_2-092bcf8797.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Hero — dominant photograph",
+        "About (Our Story) — background stage"
+      ],
+      "verified_category": "Interior Fit-out"
+    },
+    {
+      "slug": "joinery-alcove",
+      "source": "other/1742fb84cf1941f6b08f7ec266591e65-631f4ef18a.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "About — right photograph",
+        "Services preview — Bespoke Furniture",
+        "About (Capabilities) — Furniture thumbnail",
+        "Services — Furniture section, large photograph"
+      ],
+      "verified_category": "Bespoke Furniture / Interior Fit-out"
+    },
+    {
+      "slug": "white-kitchen-island",
+      "source": "kitchens/609edc25e134456c8f42f49c954d5e13-724d53ba33.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Selected Projects — default featured slide",
+        "About (hero) — right photograph"
+      ],
+      "verified_category": "Kitchens"
+    },
+    {
+      "slug": "open-plan-workspace",
+      "source": "interior-fitouts/1a3207eb2cb24dc586e95fd184aaffbe-ed977b853f.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Selected Projects — slide",
+        "Services preview — Interior Fit-outs",
+        "About (Capabilities) — Interior Fit-outs thumbnail",
+        "Services — Interior Fit-outs section, secondary photograph"
+      ],
+      "verified_category": "Interior Fit-out"
+    },
+    {
+      "slug": "open-plan-office",
+      "source": "office-furniture/19f986b36a694d7d87c4202682391c66-5aa4937da1.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Selected Projects — slide",
+        "Services preview — Office Furniture",
+        "Services — Furniture section, office furniture photograph"
+      ],
+      "verified_category": "Office Furniture"
+    },
+    {
+      "slug": "fitted-wardrobe",
+      "source": "wardrobes/68b82084ddfa4987aa7ffe3e1d0847f0-b5e9827cb5.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Selected Projects — slide",
+        "Services preview — Wardrobes",
+        "Craftsmanship — detail",
+        "About (What Defines Our Work) — Functionality image",
+        "About (Capabilities) — Wardrobes thumbnail",
+        "Services — Wardrobes section, main photograph and shelf detail crop"
+      ],
+      "verified_category": "Wardrobes"
+    },
+    {
+      "slug": "sculpted-wall-panels",
+      "source": "other/e6bfc3ec5e0945a597db5b89463a6e97-ef2e5759cf.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Selected Projects — slide",
+        "Services preview — CNC Services",
+        "Craftsmanship — primary",
+        "About (What Defines Our Work) — Precision image",
+        "About (Capabilities) — CNC Services thumbnail",
+        "Services — CNC Services section, main photograph and relief detail crop"
+      ],
+      "verified_category": "CNC Services"
+    },
+    {
+      "slug": "reception-desk",
+      "source": "office-furniture/f90dc4_2e31fdb696f5484ba9e41dfe81652846-mv2-614b3fa61d.jpg",
+      "widths": [
+        640,
+        1280
+      ],
+      "usage": [
+        "Selected Projects — slide",
+        "About (What Defines Our Work) — Craftsmanship image",
+        "Services — Furniture section, large photograph"
+      ],
+      "verified_category": "Office Furniture"
+    },
+    {
+      "slug": "workspace-kitchen",
+      "source": "kitchens/765643c2508c46b28919f8449811f2d7-9c66f5d6b3.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Services preview — Kitchens",
+        "About (Capabilities) — Kitchens thumbnail"
+      ],
+      "verified_category": "Kitchens"
+    },
+    {
+      "slug": "childrens-room",
+      "source": "childrens-furniture/53c2dd0221674b2b83d411c09fa2419b-940b669b4e.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Services preview — Children's Furniture & Toys"
+      ],
+      "verified_category": "Children's Furniture & Toys"
+    },
+    {
+      "slug": "kitchen-peninsula",
+      "source": "kitchens/f90dc4_55b246d83fa946e4a3c2361435ac7851-mv2-be913771c2.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Craftsmanship — detail",
+        "Services — introduction hero photograph"
+      ],
+      "verified_category": "Kitchens"
+    },
+    {
+      "slug": "kitchen-artwork",
+      "source": "kitchens/f90dc4_651eea7afa794370a33c5b45a8bb208e-mv2-403e8454e9.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Services — Kitchens section, lead photograph"
+      ],
+      "verified_category": "Kitchens"
+    },
+    {
+      "slug": "kitchen-window-counter",
+      "source": "kitchens/f90dc4_6839bb21c3e243d48b7ce68025daaac5-mv2-873b335d4f.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Services — Kitchens section, secondary photograph"
+      ],
+      "verified_category": "Kitchens"
+    },
+    {
+      "slug": "steel-island-hob",
+      "source": "kitchens/f90dc4_16b4fbf904804d38adfcfa6f1be9df47-mv2-ecd5ff1646.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Services — Kitchens section, detail photograph"
+      ],
+      "verified_category": "Kitchens"
+    },
+    {
+      "slug": "handleless-kitchen",
+      "source": "kitchens/f90dc4_7937c76753054c8fa53a8f23b2188cec-mv2-5efd8f6c42.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Services — Kitchens section, detail photograph"
+      ],
+      "verified_category": "Kitchens"
+    },
+    {
+      "slug": "office-stairs",
+      "source": "office-furniture/c5d82b11448849f5977c06b49c5a96e6-5cdbff4995.jpg",
+      "widths": [
+        720,
+        1280,
+        1920
+      ],
+      "usage": [
+        "Services — Interior Fit-outs section, lead photograph"
+      ],
+      "verified_category": "Office Furniture / Interior Fit-out"
+    },
+    {
+      "slug": "logo-renocon",
+      "source": "other/f90dc4_3bc0cff9a5084e2ea1b52ad224075426-mv2-458dc1aaac.png",
+      "kind": "logo",
+      "widths": [
+        240,
+        480,
+        720
+      ],
+      "usage": [
+        "Header and footer logo on homepage and About page (original artwork, trimmed, never redrawn)"
+      ]
+    }
+  ]
+}

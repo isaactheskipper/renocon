@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Craftsmanship — warm tonal band, large primary photo + two details
+   ========================================================================== */
+
+.craft {
+  position: relative;
+  padding: clamp(58px, 7.4vw, 116px) 0 clamp(60px, 7.4vw, 112px);
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(222, 212, 194, 0.55) 0%, rgba(222, 212, 194, 0) 60%),
+    var(--cream);
+  color: var(--ink);
+}
+
+.craft__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(24px, 5vw, 96px);
+  align-items: end;
+}
+
+.craft__title {
+  margin-top: clamp(14px, 1.8vw, 24px);
+  font-family: var(--serif);
+  font-weight: 330;
+  font-size: clamp(2.45rem, 5.6vw, 5.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+}
+
+.craft__title em {
+  font-weight: 300;
+}
+
+.craft__intro {
+  max-width: 42ch;
+  padding-bottom: 0.4em;
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.craft__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 0.82fr);
+  gap: clamp(12px, 1.6vw, 24px);
+  margin-top: clamp(30px, 3.8vw, 56px);
+  align-items: stretch;
+}
+
+.craft__fig {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--cream-3);
+}
+
+.craft__fig picture,
+.craft__fig img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.craft__fig--primary {
+  aspect-ratio: 16 / 11.4;
+  min-height: 320px;
+}
+
+.craft__fig--primary img {
+  object-position: 50% 52%;
+}
+
+.craft__side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(12px, 1.6vw, 24px);
+  min-height: 0;
+}
+
+.craft__side .craft__fig {
+  min-height: 150px;
+}
+
+.craft__side .craft__fig:first-child img {
+  object-position: 50% 62%;
+}
+
+/* Process notes ----------------------------------------------------------- */
+
+.craft__notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3.2vw, 56px);
+  margin-top: clamp(36px, 4.4vw, 64px);
+}
+
+.craft__notes li {
+  padding-top: clamp(14px, 1.6vw, 22px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.craft__note-num {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: var(--red-deep);
+}
+
+.craft__note-title {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-weight: 360;
+  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.craft__note-copy {
+  margin-top: 10px;
+  max-width: 38ch;
+  font-size: clamp(13.5px, 1vw, 14.5px);
+  line-height: 1.66;
+  color: var(--muted);
+}
+
+@media (max-width: 899px) {
+  .craft__head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .craft__intro {
+    padding-bottom: 0;
+  }
+
+  .craft__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .craft__fig--primary {
+    aspect-ratio: 16 / 10.5;
+    min-height: 0;
+  }
+
+  .craft__side {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+  }
+
+  .craft__side .craft__fig {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .craft__notes {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .craft__note-copy {
+    max-width: 52ch;
+  }
+}
+
+@media (max-width: 560px) {
+  .craft {
+    padding: 46px 0 48px;
+  }
+
+  .craft__fig--primary {
+    aspect-ratio: 4 / 3.3;
+  }
+
+  .craft__note-title {
+    margin-top: 10px;
+  }
+
+  .craft__notes {
+    gap: 22px;
+    margin-top: 34px;
+  }
+}
