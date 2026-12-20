@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { contact, HOME_PATH, navigationFor } from '../data/content'
 import { logoSrc, logoSrcSet } from '../data/images'
 
-export default function Header({ page = 'home' }) {
+export default function Header({ page = 'home', overlay = false, dark = false }) {
   const links = navigationFor(page)
   const isHome = page === 'home'
+  const useWordmark = overlay || dark
   const isCurrent = (id) => (id === page ? 'page' : undefined)
   const homeHref = isHome ? '#top' : HOME_PATH
   const homeLabel = isHome ? 'Renocon Ltd — back to top' : 'Renocon Ltd — home'
@@ -71,18 +72,33 @@ export default function Header({ page = 'home' }) {
 
   return (
     <>
-      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <header
+        className={`site-header${overlay ? ' site-header--overlay' : ''}${dark ? ' site-header--dark' : ''}${scrolled ? ' is-scrolled' : ''}`}
+      >
         <div className="site-header__inner">
-          <a className="site-header__brand" href={homeHref} aria-label={homeLabel}>
-            <img
-              src={logoSrc}
-              srcSet={logoSrcSet}
-              sizes="(max-width: 680px) 90px, 122px"
-              alt="Renocon Ltd"
-              width="480"
-              height="282"
-            />
-          </a>
+          {useWordmark ? (
+            <a
+              className="site-header__brand site-header__brand--wordmark"
+              href={homeHref}
+              aria-label={homeLabel}
+            >
+              <span className="brand-wordmark" aria-hidden="true">
+                <span className="brand-wordmark__name">Renocon</span>
+                <span className="brand-wordmark__sub">Interiors &amp; Joinery</span>
+              </span>
+            </a>
+          ) : (
+            <a className="site-header__brand" href={homeHref} aria-label={homeLabel}>
+              <img
+                src={logoSrc}
+                srcSet={logoSrcSet}
+                sizes="(max-width: 680px) 90px, 122px"
+                alt="Renocon Ltd"
+                width="480"
+                height="282"
+              />
+            </a>
+          )}
 
           <nav className="site-header__nav" aria-label="Primary">
             <ul>
@@ -96,21 +112,34 @@ export default function Header({ page = 'home' }) {
             </ul>
           </nav>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            className="menu-toggle"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-haspopup="dialog"
-            onClick={() => setOpen(true)}
-          >
-            <span className="menu-toggle__label">Menu</span>
-            <span className="menu-toggle__icon" aria-hidden="true">
-              <span />
-              <span />
-            </span>
-          </button>
+          <div className="site-header__end">
+            {overlay ? <p className="site-header__locale">Nairobi, Kenya</p> : null}
+
+            {useWordmark ? (
+              <a className="site-header__enquire" href={`mailto:${contact.email}`}>
+                <span>Enquire</span>
+                <span className="site-header__enquire-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ) : null}
+
+            <button
+              ref={toggleRef}
+              type="button"
+              className="menu-toggle"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-haspopup="dialog"
+              onClick={() => setOpen(true)}
+            >
+              <span className="menu-toggle__label">Menu</span>
+              <span className="menu-toggle__icon" aria-hidden="true">
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -130,14 +159,21 @@ export default function Header({ page = 'home' }) {
             onClick={() => closeMenu(false)}
             aria-label={homeLabel}
           >
-            <img
-              src={logoSrc}
-              srcSet={logoSrcSet}
-              sizes="102px"
-              alt=""
-              width="480"
-              height="282"
-            />
+            {dark ? (
+              <span className="brand-wordmark" aria-hidden="true">
+                <span className="brand-wordmark__name">Renocon</span>
+                <span className="brand-wordmark__sub">Interiors &amp; Joinery</span>
+              </span>
+            ) : (
+              <img
+                src={logoSrc}
+                srcSet={logoSrcSet}
+                sizes="102px"
+                alt=""
+                width="480"
+                height="282"
+              />
+            )}
           </a>
           <button type="button" className="mobile-menu__close" onClick={() => closeMenu(true)}>
             <span>Close</span>

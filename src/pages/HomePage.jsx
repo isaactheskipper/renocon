@@ -14,7 +14,7 @@ export default function HomePage() {
         Skip to content
       </a>
       <div className="frame">
-        <Header />
+        <Header overlay />
         <main id="main" tabIndex={-1}>
           <Hero />
           <About />

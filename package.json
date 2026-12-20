@@ -9,7 +9,8 @@
     "build": "vite build",
     "build:pages": "vite build --mode pages",
     "preview": "vite preview --port 4173 --strictPort",
-    "images": "python3 scripts/optimise_images.py"
+    "images": "python3 scripts/optimise_images.py",
+    "images:projects": "python3 scripts/optimise_projects.py"
   },
   "dependencies": {
     "react": "^19.3.1",

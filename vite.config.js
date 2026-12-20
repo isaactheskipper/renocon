@@ -7,15 +7,15 @@ import react from '@vitejs/plugin-react'
 const ROOT = fileURLToPath(new URL('.', import.meta.url))
 const PAGES_BASE = '/renocon/'
 
-// `/about/` and `/services/` (trailing slashes) would resolve the portable `./`
-// asset URLs under `/about/assets/…` or `/services/assets/…`. Normalise them
-// at the dev/preview server level so the redirect happens before any HTML or
-// asset is served.
+// `/about/`, `/services/` and `/projects/` (trailing slashes) would resolve the
+// portable `./` asset URLs under `/about/assets/…` or `/services/assets/…`.
+// Normalise them at the dev/preview server level so the redirect happens
+// before any HTML or asset is served.
 function normalisePageTrailingSlash() {
   const middleware = (req, res, next) => {
-    if (req.url && /^\/(about|services)\/+(\?|$)/.test(req.url)) {
+    if (req.url && /^\/(about|services|projects)\/+(\?|$)/.test(req.url)) {
       res.statusCode = 301
-      res.setHeader('Location', req.url.replace(/^\/(about|services)\/+/, '/$1'))
+      res.setHeader('Location', req.url.replace(/^\/(about|services|projects)\/+/, '/$1'))
       res.end()
       return
     }
@@ -46,7 +46,7 @@ function htmlBaseToken(base) {
 // GitHub Pages has no SPA rewrite. Give each client-side route its own
 // directory index (served with a 200 by Pages) plus a 404 fallback.
 function githubPagesRoutes(outDir) {
-  const routes = ['about', 'services']
+  const routes = ['about', 'projects', 'services']
   return {
     name: 'github-pages-routes',
     apply: 'build',

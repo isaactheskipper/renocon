@@ -2,14 +2,17 @@ import { useEffect } from 'react'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
+import ProjectsPage from './pages/ProjectsPage'
 
-// The site has three server-backed URLs: `/` (homepage), `/about` and
-// `/services`. Navigation uses regular links, so direct visits, refreshes and
-// the back / forward buttons all work without a client-side router dependency.
+// The site has four server-backed URLs: `/` (homepage), `/about`, `/services`
+// and `/projects`. Navigation uses regular links, so direct visits, refreshes
+// and the back / forward buttons all work without a client-side router
+// dependency.
 function pageFromLocation() {
   const path = window.location.pathname.replace(/\/+$/, '')
   if (/\/about$/.test(path)) return 'about'
   if (/\/services$/.test(path)) return 'services'
+  if (/\/projects$/.test(path)) return 'projects'
   return 'home'
 }
 
@@ -28,6 +31,11 @@ const META = {
     title: 'Services — Renocon Ltd | Redesign concept',
     description:
       'Services overview for the Renocon redesign concept — bespoke kitchens, fitted wardrobes, CNC services, custom furniture and interior fit-outs in Nairobi, Kenya.',
+  },
+  projects: {
+    title: 'Projects — Renocon Ltd | Redesign concept',
+    description:
+      'Projects gallery for the Renocon redesign concept — kitchens, wardrobes, CNC services and office furniture photographed across completed work.',
   },
 }
 
@@ -80,5 +88,8 @@ export default function App() {
     }
   }, [page])
 
-  return page === 'about' ? <AboutPage /> : page === 'services' ? <ServicesPage /> : <HomePage />
+  if (page === 'about') return <AboutPage />
+  if (page === 'services') return <ServicesPage />
+  if (page === 'projects') return <ProjectsPage />
+  return <HomePage />
 }

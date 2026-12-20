@@ -1,0 +1,752 @@
+{
+  "source_root": "/home/isaac/renocon-assets",
+  "output_dir": "public/images/projects",
+  "collections": {
+    "kitchens": "Kitchens",
+    "wardrobes": "Wardrobes",
+    "cnc": "CNC Services",
+    "office": "Office Furniture"
+  },
+  "items": [
+    {
+      "id": "k11",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_651eea7afa794370a33c5b45a8bb208e-mv2-2c3b2f3f.jpg",
+      "title": "White island kitchen with artwork",
+      "alt": "White kitchen with a large island, stools and a colourful abstract painting on the wall",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w12",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 12.jpg",
+      "title": "Walnut bedroom wardrobes",
+      "alt": "Dark walnut fitted wardrobes with a bedside lamp and mirror at the side",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c06",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (15).jpg",
+      "title": "Geometric lattice screen",
+      "alt": "Large geometric lattice screen panel leaning against a wall",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o01",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/159c15d2-2b88-4e7e-b183-86ce7ef10c50.jpeg",
+      "title": "Open office workstations",
+      "alt": "Open-plan office with rows of workstations, white desk screens and black task chairs",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w05",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 5.jpg",
+      "title": "Walk-in wardrobe with open shelving",
+      "alt": "Walk-in wardrobe with blue-grey open shelving, drawers and hanging space",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k01",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_0af166157c1e4cfc960c0cc3e64bdac4-mv2-5b937867.jpg",
+      "title": "Light kitchen with island",
+      "alt": "Pale timber and white kitchen with a central island, hob and two stools on a light tiled floor",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c01",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (1).jpg",
+      "title": "Carved geometric wall panel",
+      "alt": "Carved wooden wall panel with an intricate interlaced geometric pattern",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k03",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_1168985f407143d1b232b8419e29619a-mv2-121bbd45.jpg",
+      "title": "Teal backsplash kitchen",
+      "alt": "Grey fitted kitchen with a bright teal glass backsplash, range hood and peninsula",
+      "crop": 1.0,
+      "position": "44% 50%"
+    },
+    {
+      "id": "o11",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/c190dc83-f39e-4666-bb63-8ce87cd530a4.jpeg",
+      "title": "Timber lockers and bench",
+      "alt": "Perspective view along a wall of timber lockers with a low bench",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c09",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (4).jpg",
+      "title": "Geometric room dividers",
+      "alt": "Decorative geometric lattice screens installed as room dividers in a fitted interior",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w17",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 17.jpg",
+      "title": "White wardrobes with brass handles",
+      "alt": "White floor-to-ceiling wardrobes with long brass handles on a pale tiled floor",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k05",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_337d0ae710ed47c69693f1c3bed32b13-mv2-98dbe7b0.jpg",
+      "title": "Compact kitchen with peninsula",
+      "alt": "Narrow kitchen with dark wood cabinetry, white worktop and a peninsula",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o05",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/88077487-edb2-4806-8de9-f26d1950a679.jpeg",
+      "title": "Meeting room",
+      "alt": "Meeting room with timber tables, black and red chairs, a wall screen and colourful artwork",
+      "crop": 1.6,
+      "position": "50% 50%"
+    },
+    {
+      "id": "c11",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (6).jpg",
+      "title": "Sun face wall art",
+      "alt": "Wooden sun face wall art with carved rays and facial features",
+      "crop": 1.0,
+      "position": "50% 50%"
+    },
+    {
+      "id": "w02",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 2.jpg",
+      "title": "Open wardrobe frame",
+      "alt": "Empty walk-in wardrobe frame with hanging rails and pale wood flooring",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k13",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_78e6a190f5364f21a08a39ff0aaba46a-mv2-5e31084b.jpg",
+      "title": "White handleless kitchen",
+      "alt": "White handleless kitchen with a large white island and integrated appliances",
+      "crop": 1.6,
+      "position": "50% 55%"
+    },
+    {
+      "id": "c16",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC(14).jpg",
+      "title": "Black geometric screen",
+      "alt": "Black geometric cut-out screen panel with an abstract intersecting pattern",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o07",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/a2a330b9-ae82-4af1-93dc-6be7eaa76116.jpeg",
+      "title": "Shared work table",
+      "alt": "Long timber shared work table with black chairs and central power modules",
+      "crop": 1.6,
+      "position": "50% 50%"
+    },
+    {
+      "id": "w08",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 8.jpg",
+      "title": "Grey chest of drawers",
+      "alt": "Freestanding grey chest of drawers beside open wardrobe shelving",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k16",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_9def413111504bde9258e4525df9758c-mv2-9e9b036b.jpg",
+      "title": "Kitchen with lime backsplash",
+      "alt": "White kitchen with a lime-green backsplash, dark worktop and built-in oven",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c08",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (3).jpg",
+      "title": "Horse relief wall art",
+      "alt": "CNC-cut wooden wall art showing a herd of running horses",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w15",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 15.jpg",
+      "title": "Timber wardrobe bank",
+      "alt": "Long bank of timber wardrobes with silver handles under recessed ceiling lights",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k08",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_4347a0dd7c82491796d70d0a23b81e6f-mv2-e01dad28.jpg",
+      "title": "Vanity with vessel basin",
+      "alt": "Bathroom vanity with grey and white cabinet fronts, a vessel basin and a mirror",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o02",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/2aec842e-b321-490e-9d2c-5d539c2a1836.jpeg",
+      "title": "Timber storage cabinet",
+      "alt": "Freestanding timber storage cabinet with white end panels in an office",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k10",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_55b246d83fa946e4a3c2361435ac7851-mv2-68a1053d.jpg",
+      "title": "Timber breakfast bar",
+      "alt": "Pale timber breakfast bar with open shelving, pendant light and a stool, looking into a kitchen beyond",
+      "crop": 1.0,
+      "position": "55% 50%"
+    },
+    {
+      "id": "c15",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC(13).jpg",
+      "title": "Peacock relief panel",
+      "alt": "White sculpted relief panel showing a peacock among foliage",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w01",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 1.jpg",
+      "title": "White wardrobe with dark trim",
+      "alt": "White floor-to-ceiling wardrobe with horizontal dark trim lines",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o03",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/6593ce9d-bded-487f-949a-62a16e9b20c9.jpeg",
+      "title": "Reception and waiting area",
+      "alt": "Office reception counter with red waiting chairs, a wall-mounted TV and a curtained window",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k17",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_a5322d0dff7344ca94907741c2436c06-mv2-3ca5b331.jpg",
+      "title": "Timber kitchen with window grilles",
+      "alt": "Kitchen with timber-grain cabinets, a double sink, dark worktop and shuttered windows",
+      "crop": 1.778,
+      "position": "50% 50%"
+    },
+    {
+      "id": "c13",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (8).jpg",
+      "title": "Carved relief close-up",
+      "alt": "Close-up of a pale timber panel with finely carved geometric relief",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w07",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 7.jpg",
+      "title": "Grey fitted wardrobes",
+      "alt": "Grey floor-to-ceiling fitted wardrobes with slim handles and soft downlights",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o08",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/b9d819e3-ddfc-40e8-852f-4a5ecb8253ea.jpeg",
+      "title": "Desk with white screen",
+      "alt": "Timber-look desk with a white privacy screen and grey task chairs",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k12",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_6839bb21c3e243d48b7ce68025daaac5-mv2-57fba65c.jpg",
+      "title": "Dark timber kitchen with open shelves",
+      "alt": "Dark timber kitchen counter with open shelving and a wide window",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c19",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC(17).jpg",
+      "title": "Cabinets with CNC-milled doors",
+      "alt": "Wall of pale fitted cabinets with geometric CNC-milled door fronts above a timber floor",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w10",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 10.jpg",
+      "title": "White panelled wardrobes",
+      "alt": "White fitted wardrobes with dark horizontal grooves, seen at an angle",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o09",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/bc25cd84-43d2-4037-872b-62d8a31bc5aa.jpeg",
+      "title": "Office desks by the window",
+      "alt": "Rows of dark-topped office desks with black chairs on a polished floor near windows",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k14",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_7937c76753054c8fa53a8f23b2188cec-mv2-e70632a3.jpg",
+      "title": "Pale grey kitchen with ovens",
+      "alt": "Pale grey kitchen with tall cabinet doors, built-in ovens and warm under-cabinet lighting",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c03",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (12).jpg",
+      "title": "Sculpted concentric wall panel",
+      "alt": "Square sculpted wall panel with concentric circular relief and an emblem in the centre",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w06",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 6.jpg",
+      "title": "Wardrobe interior shelves",
+      "alt": "Close view of fitted wardrobe interior with shelves, hanging rail and white drawers",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k02",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_0c07cb6b25af4b5c92296ba56db3fe66-mv2-220a0601.jpg",
+      "title": "Cream fitted kitchen",
+      "alt": "Cream L-shaped fitted kitchen with a window above the sink and a tiled floor",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c20",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/lounge-timber-panelling-1920.jpg",
+      "title": "Sculpted timber wall panelling",
+      "alt": "Sculpted floor-to-ceiling timber wall panelling with concealed lighting",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o04",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/77c629ce-a76d-4bb2-93f6-6f2e6c8a7561.jpeg",
+      "title": "Desks with privacy screens",
+      "alt": "Workstation desks with white privacy dividers and blue chairs in an open office",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w14",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 14.jpg",
+      "title": "Walnut wardrobe handles",
+      "alt": "Close view of tall walnut wardrobe doors with long dark handles",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k06",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_39ed76bc64464a91bfd030ad4573f180-mv2-bd4e864b.jpg",
+      "title": "Light grey galley kitchen",
+      "alt": "Light grey fitted kitchen with a cooker hood, built-in appliances and tiled floor",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c07",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (2).jpg",
+      "title": "Fretwork screen panel",
+      "alt": "Natural wood fretwork panel with a repeating geometric cut-out design",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k04",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_16b4fbf904804d38adfcfa6f1be9df47-mv2-7c80d9cc.jpg",
+      "title": "Grey kitchen with island",
+      "alt": "Grey kitchen cabinetry with a white worktop, gas hob and island",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w03",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 3.jpg",
+      "title": "Olive full-height wardrobe",
+      "alt": "Full-height olive-toned wardrobe doors with slim vertical handles",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o10",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/bff66579-8d11-4cfc-b97f-0aebb233b576.jpeg",
+      "title": "Long timber meeting table",
+      "alt": "Long timber meeting table with red and black chairs in a bright room",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c10",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (5).jpg",
+      "title": "Elephant number puzzle",
+      "alt": "Wooden elephant-shaped puzzle board with numbered cut-out pieces",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k07",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_3afcb63c31fa41659947a2d5692b3dfe-mv2-af2a702f.jpg",
+      "title": "Grey kitchen with built-in ovens",
+      "alt": "Grey kitchen with tall cabinets, built-in stainless steel ovens and a sink",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w11",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 11.jpg",
+      "title": "Two-tone wardrobe",
+      "alt": "Built-in wardrobe with walnut timber doors and a white horizontal middle band",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c17",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC(15).jpg",
+      "title": "Openwork planter box",
+      "alt": "Tapered timber planter box with CNC-cut openwork sides",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o06",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/8ab61c93-1e93-421d-8be8-4e2e23242b5c.jpeg",
+      "title": "Timber locker wall",
+      "alt": "Long wall of timber lockers with dark horizontal bands in a corridor",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k09",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_43a168a033694a8daa533e11cdb98fca-mv2-fc49eefb.jpg",
+      "title": "Curved timber kitchen",
+      "alt": "Warm wood-tone kitchen with curved cabinets, open shelving and a large window",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w04",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 4.jpg",
+      "title": "Grey drawer island",
+      "alt": "Grey drawer island unit in a walk-in wardrobe with open shelving behind",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c02",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (11).jpg",
+      "title": "Paw-shaped feeder tray",
+      "alt": "Paw-shaped wooden feeder tray with two ceramic bowls on a table",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k15",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_8dc7b5640a4e47caba70b6ca87070fe6-mv2-7fc251d5.jpg",
+      "title": "Kitchen island with tall units",
+      "alt": "Kitchen with a white island counter, dark base cabinets and tall units behind",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o12",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/c5c27257-81db-4a96-9744-b7231c431ca3.jpeg",
+      "title": "Oval timber meeting table",
+      "alt": "Oval timber meeting table surrounded by black chairs",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c12",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (7).jpg",
+      "title": "Geometric relief panel",
+      "alt": "Pale wood panel with raised geometric diamond and chevron shapes",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w13",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 13.jpg",
+      "title": "Walnut wardrobe with mirror",
+      "alt": "Walnut wardrobe beside an open doorway with a full-length mirror",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k18",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_af5b71e2090249ceb37ded14c32ac15f-mv2-1666e043.jpg",
+      "title": "Kitchen counter with double sink",
+      "alt": "Close view of a kitchen counter with a double stainless steel sink, timber-grain cabinets and a window",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c14",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (9).jpg",
+      "title": "Square serving board",
+      "alt": "Square wooden serving board with rounded corners and a cut-out handle",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o13",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/cfc7fde1-c063-4053-a9b9-c23fd3f24e8f.jpeg",
+      "title": "Workstations with blue chairs",
+      "alt": "Close view of workstations with white desk screens and blue chairs",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w16",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 16.jpg",
+      "title": "Walnut wardrobe wall",
+      "alt": "Walnut fitted wardrobe wall with a pale floor and a plain wall beside it",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k19",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_b210bd6774d14a9b91ea514293f527f1-mv2-209147e4.jpg",
+      "title": "Kitchen with red backsplash",
+      "alt": "Cream fitted kitchen with a red backsplash, stainless steel oven and tall units",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c04",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (13).jpg",
+      "title": "Named child’s chair",
+      "alt": "Wooden child’s chair with a cut-out name on the backrest beside a desk",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w09",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 9.jpg",
+      "title": "Light oak wardrobe wall",
+      "alt": "Wall of light oak fitted wardrobes above a dark timber floor",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k20",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_b5900511f571457e87ec8f70d460f9e2-mv2-1f3c9ebd.jpg",
+      "title": "Kitchen with tall pantry",
+      "alt": "Kitchen with a white worktop, dark cabinetry and a tall pantry, viewed straight on",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c05",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC (14).jpg",
+      "title": "Named chair by a window",
+      "alt": "Wooden child’s chair with a carved name on the backrest next to a computer desk",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "o14",
+      "category": "office",
+      "collection": "office-furniture",
+      "source": "office-furniture/d6e443b6-11ec-46b1-9520-ac2f0af58a4c.jpeg",
+      "title": "Timber cabinets and bench",
+      "alt": "Long timber cabinet wall with a low bench in an office corridor",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k21",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_c1a3c44f47d74b1eb6ce2a14bea551ce-mv2-0e022f23.jpg",
+      "title": "Kitchen with red island",
+      "alt": "Kitchen with a plum-red island, red bar stools, stainless steel fridge and dining counter",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "w18",
+      "category": "wardrobes",
+      "collection": "wardrobes",
+      "source": "wardrobes/Wardrobe 18.jpg",
+      "title": "White wardrobe with timber slats",
+      "alt": "White wardrobe with slim vertical timber slat details on its doors",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "c18",
+      "category": "cnc",
+      "collection": "cnc",
+      "source": "cnc/CNC(16).jpg",
+      "title": "Wooden laptop stand",
+      "alt": "Wooden laptop stand holding a black laptop on a desk",
+      "crop": null,
+      "position": null
+    },
+    {
+      "id": "k22",
+      "category": "kitchens",
+      "collection": "kitchens",
+      "source": "kitchens/f90dc4_dbec59f9c80b4169a8407e99c3f2d9b0-mv2-43949c62.jpg",
+      "title": "Dark wood fitted kitchen",
+      "alt": "Dark wood-grain fitted kitchen with white upper cabinets and a built-in oven",
+      "crop": null,
+      "position": null
+    }
+  ]
+}

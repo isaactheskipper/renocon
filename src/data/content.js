@@ -6,10 +6,11 @@ const BASE = import.meta.env.BASE_URL
 export const HOME_PATH = BASE
 export const ABOUT_PATH = `${BASE}about`
 export const SERVICES_PATH = `${BASE}services`
+export const PROJECTS_PATH = `${BASE}projects`
 
-// Navigation is shared by the homepage, About and Services pages. `id` names
-// the destination; `navigationFor(page)` resolves the correct href for the
-// page being rendered so every link lands somewhere real.
+// Navigation is shared by the homepage, About, Services and Projects pages.
+// `id` names the destination; `navigationFor(page)` resolves the correct href
+// for the page being rendered so every link lands somewhere real.
 export const navigation = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
@@ -17,15 +18,16 @@ export const navigation = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// About (`/about`) and Services (`/services`) are dedicated pages. Projects
-// live on the homepage, while #contact is the shared enquiry footer supplied
-// on every page.
+// About (`/about`), Services (`/services`) and Projects (`/projects`) are
+// dedicated pages, while #contact is the shared enquiry footer supplied on
+// every page. (The homepage also keeps its own #projects gallery section for
+// in-page links such as the hero and About page call-to-actions.)
 export function navigationFor(page = 'home') {
   return navigation.map(({ id, label }) => {
     if (id === 'about') return { id, label, href: ABOUT_PATH }
     if (id === 'services') return { id, label, href: SERVICES_PATH }
-    if (id === 'contact') return { id, label, href: '#contact' }
-    return { id, label, href: page === 'home' ? '#projects' : `${HOME_PATH}#projects` }
+    if (id === 'projects') return { id, label, href: PROJECTS_PATH }
+    return { id, label, href: '#contact' }
   })
 }
 
