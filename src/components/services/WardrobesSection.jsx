@@ -1,4 +1,6 @@
+import ArrowIcon from '../ArrowIcon'
 import Picture from '../Picture'
+import { CONTACT_PATH } from '../../data/content'
 import { wardrobes } from '../../data/services'
 
 // SECTION 04 — 02 Wardrobes. Dark, warm natural canvas with airy serif type,
@@ -44,10 +46,10 @@ export default function WardrobesSection() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <a className="cta-link cta-link--lg cta-link--light" href="#contact">
+            <a className="cta-link cta-link--lg cta-link--light" href={CONTACT_PATH}>
               <span>{cta}</span>
               <span className="cta-link__arrow" aria-hidden="true">
-                ↗
+                <ArrowIcon />
               </span>
             </a>
           </div>

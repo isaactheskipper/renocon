@@ -121,7 +121,7 @@ for (const vp of viewports) {
         return parseFloat(cs.opacity) < 0.99 || cs.visibility === 'hidden'
       }).length,
       unrevealedButVisible: all.filter((el) => !el.classList.contains('is-inview')).length,
-      heroTitleVisible: parseFloat(getComputedStyle(document.querySelector('.hero__line-inner')).opacity) > 0.99,
+      heroTitleVisible: parseFloat(getComputedStyle(document.querySelector('.hero__title')).opacity) > 0.99,
       smoothScroll: getComputedStyle(document.documentElement).scrollBehavior,
       transitionDurationSample: getComputedStyle(document.querySelector('.gallery__slide')).transitionDuration,
     }

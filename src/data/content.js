@@ -7,10 +7,11 @@ export const HOME_PATH = BASE
 export const ABOUT_PATH = `${BASE}about`
 export const SERVICES_PATH = `${BASE}services`
 export const PROJECTS_PATH = `${BASE}projects`
+export const CONTACT_PATH = `${BASE}contact`
 
-// Navigation is shared by the homepage, About, Services and Projects pages.
-// `id` names the destination; `navigationFor(page)` resolves the correct href
-// for the page being rendered so every link lands somewhere real.
+// Navigation is shared by the homepage, About, Services, Projects and Contact
+// pages. `id` names the destination; `navigationFor(page)` resolves the correct
+// href for the page being rendered so every link lands somewhere real.
 export const navigation = [
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
@@ -18,16 +19,15 @@ export const navigation = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// About (`/about`), Services (`/services`) and Projects (`/projects`) are
-// dedicated pages, while #contact is the shared enquiry footer supplied on
-// every page. (The homepage also keeps its own #projects gallery section for
-// in-page links such as the hero and About page call-to-actions.)
+// About (`/about`), Services (`/services`), Projects (`/projects`) and Contact
+// (`/contact`) are dedicated pages. The shared enquiry footer keeps its
+// `id="contact"` for compatibility, but navigation now opens the Contact page.
 export function navigationFor(page = 'home') {
   return navigation.map(({ id, label }) => {
     if (id === 'about') return { id, label, href: ABOUT_PATH }
     if (id === 'services') return { id, label, href: SERVICES_PATH }
     if (id === 'projects') return { id, label, href: PROJECTS_PATH }
-    return { id, label, href: '#contact' }
+    return { id, label, href: CONTACT_PATH }
   })
 }
 
@@ -47,14 +47,23 @@ export function serviceHref(page = 'home', section = '') {
 }
 
 // Verified public contact details (renocon.biz, checked for this concept).
+// WhatsApp is the number linked from the official site's header/footer
+// (checked 2026-12-22); it should be confirmed by Renocon as the intended
+// enquiries line before any public launch.
 export const contact = {
   email: 'info@renocon.biz',
   phones: [
     { display: '+254 20 2667770', href: 'tel:+254202667770' },
     { display: '+254 20 2667771', href: 'tel:+254202667771' },
   ],
+  whatsapp: {
+    display: '+254 721 848498',
+    number: '254721848498',
+    href: 'https://wa.me/254721848498',
+  },
   addressLines: ['5 Bandari Road, Nairobi South,', 'Nairobi, Kenya'],
   postal: 'P.O. Box 33167 – 00600, Nairobi',
+  mapUrl: 'https://maps.google.com/?cid=10284607581527256252',
 }
 
 // Six slides built only from real Renocon photos in ~/renocon-assets-pass2.

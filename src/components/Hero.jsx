@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import ArrowIcon from './ArrowIcon'
 import Picture from './Picture'
 
 const SUPPORT = ['Interior design', 'Custom-made furniture', 'Craftsmanship']
@@ -112,7 +113,7 @@ export default function Hero() {
             <a className="hero__link" href="#projects">
               <span>Explore our work</span>
               <span className="hero__link-arrow" aria-hidden="true">
-                ↗
+                <ArrowIcon />
               </span>
             </a>
           </div>

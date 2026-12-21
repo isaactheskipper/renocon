@@ -1,4 +1,6 @@
+import ArrowIcon from '../ArrowIcon'
 import Picture from '../Picture'
+import { CONTACT_PATH } from '../../data/content'
 import { cnc } from '../../data/services'
 
 // SECTION 05 — 03 CNC Services. Architectural, technical presentation on
@@ -82,10 +84,10 @@ export default function CncSection() {
         </ol>
 
         <div className="svc-cnc__foot" data-reveal>
-          <a className="cta-link cta-link--lg" href="#contact">
+          <a className="cta-link cta-link--lg" href={CONTACT_PATH}>
             <span>{cta}</span>
             <span className="cta-link__arrow" aria-hidden="true">
-              ↗
+              <ArrowIcon />
             </span>
           </a>
         </div>

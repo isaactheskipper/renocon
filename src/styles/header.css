@@ -586,6 +586,13 @@
   transition: transform 0.35s var(--ease), color 0.25s ease;
 }
 
+/* Keep the arrow inline so the grid row's baseline alignment (and the span's
+   line box) stays exactly as it was with the text glyph. */
+.mobile-menu__arrow .arrow-icon {
+  display: inline-block;
+  vertical-align: -0.2em;
+}
+
 .mobile-menu__nav a[aria-current='page'] .mobile-menu__link-label {
   font-style: italic;
 }

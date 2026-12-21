@@ -1,3 +1,4 @@
+import ArrowIcon from './ArrowIcon'
 import Picture from './Picture'
 
 export default function About() {
@@ -26,7 +27,7 @@ export default function About() {
         <a className="cta-link cta-link--light" href="#services">
           <span>Explore our services</span>
           <span className="cta-link__arrow" aria-hidden="true">
-            ↗
+            <ArrowIcon />
           </span>
         </a>
       </div>

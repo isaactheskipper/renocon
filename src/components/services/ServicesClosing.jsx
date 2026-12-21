@@ -1,6 +1,9 @@
+import ArrowIcon from '../ArrowIcon'
+import { CONTACT_PATH } from '../../data/content'
+
 // SECTION 08 — Closing statement: minimal, typography-led closing on the warm
 // cream canvas with charcoal type, a red full stop and one prominent
-// START A CONVERSATION ↗ CTA leading into the shared enquiry footer (#contact).
+// START A CONVERSATION ↗ CTA leading to the Contact page.
 export default function ServicesClosing() {
   return (
     <section className="svc-closing" aria-labelledby="svc-closing-title">
@@ -28,13 +31,13 @@ export default function ServicesClosing() {
           </p>
           <a
             className="svc-closing__cta"
-            href="#contact"
+            href={CONTACT_PATH}
             data-reveal
             style={{ '--reveal-delay': '140ms' }}
           >
             <span>Start a conversation</span>
             <span className="svc-closing__cta-arrow" aria-hidden="true">
-              ↗
+              <ArrowIcon />
             </span>
           </a>
         </div>

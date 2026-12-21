@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ArrowIcon from './ArrowIcon'
 import Picture from './Picture'
 import { services } from '../data/content'
 
@@ -43,7 +44,7 @@ export default function Services() {
                   <span className="service__name">{service.name}</span>
                   <span className="service__copy">{service.copy}</span>
                   <span className="service__arrow" aria-hidden="true">
-                    ↗
+                    <ArrowIcon />
                   </span>
                 </button>
               </li>

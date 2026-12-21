@@ -41,6 +41,8 @@ const assert = (cond, msg) => {
         /^(#|mailto:|tel:)/.test(l.href) ||
         l.href === '/about' ||
         l.href === '/services' ||
+        l.href === '/projects' ||
+        l.href === '/contact' ||
         /^\/#[a-z-]+$/.test(l.href) ||
         /^\/services#[a-z-]+$/.test(l.href)
       ),
@@ -250,7 +252,7 @@ const assert = (cond, msg) => {
     const inside = await page.evaluate(() => document.getElementById('mobile-menu').contains(document.activeElement))
     assert(inside, 'focus stays inside menu')
   }
-  await page.locator('#mobile-menu a[href="#projects"]').focus()
+  await page.locator('#mobile-menu a[href="/projects"]').focus()
   await page.screenshot({ path: `${OUT}/mobile-390-menu-focus.png` })
 
   // Escape closes and restores focus

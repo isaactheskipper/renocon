@@ -1,4 +1,6 @@
+import ArrowIcon from '../ArrowIcon'
 import Picture from '../Picture'
+import { CONTACT_PATH } from '../../data/content'
 import { fitOuts } from '../../data/services'
 
 // SECTION 07 — 05 Interior Fit-outs. Architectural editorial presentation:
@@ -31,10 +33,10 @@ export default function FitOutsSection() {
           <div className="svc-fitouts__aside" data-reveal style={{ '--reveal-delay': '90ms' }}>
             <p className="svc-fitouts__kicker">{kicker}</p>
             <p className="svc-fitouts__copy">{copy}</p>
-            <a className="cta-link cta-link--lg" href="#contact">
+            <a className="cta-link cta-link--lg" href={CONTACT_PATH}>
               <span>{cta}</span>
               <span className="cta-link__arrow" aria-hidden="true">
-                ↗
+                <ArrowIcon />
               </span>
             </a>
           </div>

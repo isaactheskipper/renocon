@@ -243,8 +243,10 @@ for (const vp of viewports) {
       })),
       exploreHref: document.querySelector('.about-intro .cta-link')?.getAttribute('href'),
       exploreText: clean(document.querySelector('.about-intro .cta-link')?.innerText),
+      exploreArrowSvg: document.querySelector('.about-intro .cta-link .arrow-icon')?.getAttribute('aria-hidden') === 'true',
       closingHref: document.querySelector('.closing__cta')?.getAttribute('href'),
       closingText: clean(document.querySelector('.closing__cta')?.innerText),
+      closingArrowSvg: document.querySelector('.closing__cta .arrow-icon')?.getAttribute('aria-hidden') === 'true',
       headerLinks: Array.from(document.querySelectorAll('.site-header__nav a')).map((a) => ({
         text: clean(a.textContent),
         href: a.getAttribute('href'),
@@ -321,8 +323,8 @@ for (const vp of viewports) {
   }, requiredCopy)
   for (const item of copy) assert(item.ok, `approved copy present: "${item.line}…"`)
   assert(!info.hasYear, 'no founding year (1984/1988) anywhere on About page')
-  assert(info.exploreText === 'EXPLORE OUR WORK ↗', `hero CTA label rendered exactly (${info.exploreText})`)
-  assert(info.closingText === 'START A CONVERSATION ↗', `closing CTA label rendered exactly (${info.closingText})`)
+  assert(info.exploreText === 'EXPLORE OUR WORK' && info.exploreArrowSvg, `hero CTA label rendered exactly with decorative SVG arrow (${info.exploreText})`)
+  assert(info.closingText === 'START A CONVERSATION' && info.closingArrowSvg, `closing CTA label rendered exactly with decorative SVG arrow (${info.closingText})`)
 
   // Numbers on principles/capabilities.
   const nums = await page.evaluate(() => ({
@@ -340,21 +342,21 @@ for (const vp of viewports) {
   const headerExpected = [
     { text: 'About', href: '/about', current: 'page' },
     { text: 'Services', href: '/services', current: null },
-    { text: 'Projects', href: '/#projects', current: null },
-    { text: 'Contact', href: '#contact', current: null },
+    { text: 'Projects', href: '/projects', current: null },
+    { text: 'Contact', href: '/contact', current: null },
   ]
   assert(JSON.stringify(info.headerLinks) === JSON.stringify(headerExpected), `About header nav hrefs + aria-current: ${JSON.stringify(info.headerLinks)}`)
   assert(info.brandHref === '/', 'About header brand links home (/)')
   assert(info.exploreHref === '/#projects', `Explore our work links to /#projects (${info.exploreHref})`)
-  assert(info.closingHref === '#contact', `Closing CTA links to #contact shared enquiry section (${info.closingHref})`)
+  assert(info.closingHref === '/contact', `Closing CTA links to /contact (${info.closingHref})`)
   const footerNav = info.footerLinks.filter((l) => !l.href.startsWith('mailto:') && !l.href.startsWith('tel:'))
   assert(
     JSON.stringify(footerNav) ===
       JSON.stringify([
         { text: 'About', href: '/about' },
         { text: 'Services', href: '/services' },
-        { text: 'Projects', href: '/#projects' },
-        { text: 'Contact', href: '#contact' },
+        { text: 'Projects', href: '/projects' },
+        { text: 'Contact', href: '/contact' },
         { text: 'Kitchens', href: '/services#kitchens' },
         { text: 'Wardrobes', href: '/services#wardrobes' },
         { text: 'CNC Services', href: '/services#cnc-services' },
@@ -423,7 +425,7 @@ for (const vp of viewports) {
   assert(/Homepage redesign concept/i.test(projectsLanding.title), `homepage title restored on navigation (${projectsLanding.title})`)
   assert(projectsLanding.h1 === 'Spaces crafted with purpose.' || projectsLanding.h1?.length > 0, `homepage hero rendered (${projectsLanding.h1})`)
   assert(projectsLanding.headerLinks[0].href === '/about' && projectsLanding.headerLinks[0].current === null, 'homepage About nav links to /about without aria-current')
-  assert(projectsLanding.headerLinks.slice(1).map((l) => l.href).join(',') === '/services,#projects,#contact', 'homepage nav: Services → /services page, Projects/Contact remain in-page anchors')
+  assert(projectsLanding.headerLinks.slice(1).map((l) => l.href).join(',') === '/services,/projects,/contact', 'homepage nav: Services/Projects/Contact open dedicated pages')
   assert(projectsLanding.brandHref === '#top', 'homepage brand link remains #top')
   assert(projectsLanding.footerAbout === '/about' && projectsLanding.footerService === '/services#kitchens', 'homepage footer About → /about, Kitchens → /services#kitchens')
 
@@ -435,27 +437,31 @@ for (const vp of viewports) {
   await page.reload({ waitUntil: 'networkidle' })
   assert((await page.locator('h1').count()) === 1 && /About/i.test(await page.title()), 'refresh on /about keeps About page rendered')
 
-  // Same-page anchors: Contact header link + closing CTA → shared footer #contact.
-  await page.locator('.site-header__nav a[href="#contact"]').click()
-  await page.waitForTimeout(1400)
+  // Contact header link + closing CTA → dedicated /contact page.
+  await page.locator('.site-header__nav a[href="/contact"]').click()
+  await page.waitForURL((url) => url.pathname === '/contact', { timeout: 8000 })
+  await page.waitForFunction(() => !document.querySelector('.page-transition') && !document.documentElement.classList.contains('is-transitioning'), null, { timeout: 4000 })
   const contactLanding = await page.evaluate(() => ({
-    hash: location.hash,
-    footerTop: Math.round(document.getElementById('contact').getBoundingClientRect().top),
-    footerInView: document.getElementById('contact').getBoundingClientRect().top < innerHeight,
+    path: location.pathname,
+    title: document.title,
+    form: !!document.querySelector('form'),
+    h1: document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim(),
   }))
-  assert(contactLanding.hash === '#contact' && contactLanding.footerTop < 220 && contactLanding.footerInView, `About Contact nav scrolls to shared footer (top=${contactLanding.footerTop}px)`)
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
-  await page.waitForTimeout(400)
+  assert(contactLanding.path === '/contact' && contactLanding.form && /Contact/i.test(contactLanding.title), `About Contact nav opens the Contact page (${JSON.stringify(contactLanding)})`)
+  await page.goto(ABOUT, { waitUntil: 'networkidle' })
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(900)
   await page.locator('.closing').scrollIntoViewIfNeeded()
   await page.waitForTimeout(900)
   await page.locator('.closing__cta').click()
-  await page.waitForTimeout(1400)
+  await page.waitForURL((url) => url.pathname === '/contact', { timeout: 8000 })
+  await page.waitForFunction(() => !document.querySelector('.page-transition') && !document.documentElement.classList.contains('is-transitioning'), null, { timeout: 4000 })
   const closingLanding = await page.evaluate(() => ({
-    hash: location.hash,
-    footerTop: Math.round(document.getElementById('contact').getBoundingClientRect().top),
-    focusText: document.activeElement?.textContent?.replace(/\s+/g, ' ').trim().slice(0, 40),
+    path: location.pathname,
+    form: !!document.querySelector('form'),
+    h1: document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim(),
   }))
-  assert(closingLanding.hash === '#contact' && closingLanding.footerTop < 220, `Closing CTA jumps to #contact on About (top=${closingLanding.footerTop}px)`)
+  assert(closingLanding.path === '/contact' && closingLanding.form, `Closing CTA opens the Contact page (${JSON.stringify(closingLanding)})`)
 
   // Header Services link → dedicated /services page.
   await page.locator('.site-header__nav a[href="/services"]').click()
@@ -469,11 +475,15 @@ for (const vp of viewports) {
   }))
   assert(servicesLanding.path === '/services' && servicesLanding.h1 === 'Crafted interiors. Considered solutions.', `About Services nav opens the /services page (${JSON.stringify(servicesLanding)})`)
 
-  // Direct trailing slash route redirects and renders.
+  // Direct trailing slash routes redirect and render.
   await page.goto(new URL('about/', BASE).href).catch(() => {})
   await page.waitForURL((url) => url.pathname === '/about', { timeout: 8000 })
   await page.waitForLoadState('networkidle')
   assert((await page.locator('h1').count()) === 1 && (await page.title()).includes('About'), '/about/ (trailing slash) redirects to /about and renders')
+  await page.goto(new URL('contact/', BASE).href).catch(() => {})
+  await page.waitForURL((url) => url.pathname === '/contact', { timeout: 8000 })
+  await page.waitForLoadState('networkidle')
+  assert((await page.locator('h1').count()) === 1 && (await page.title()).includes('Contact'), '/contact/ (trailing slash) redirects to /contact and renders')
 
   assert(errors.length === 0, `no console/page errors during functional navigation (${errors.join(' | ')})`)
 
@@ -570,8 +580,8 @@ for (const vp of viewports) {
       JSON.stringify([
         { text: 'About', href: '/about', current: 'page' },
         { text: 'Services', href: '/services', current: null },
-        { text: 'Projects', href: '/#projects', current: null },
-        { text: 'Contact', href: '#contact', current: null },
+        { text: 'Projects', href: '/projects', current: null },
+        { text: 'Contact', href: '/contact', current: null },
       ]),
     `mobile: About menu links route correctly (${JSON.stringify(openState.links)})`,
   )
@@ -589,18 +599,19 @@ for (const vp of viewports) {
 
   await toggle.tap()
   await page.waitForTimeout(800)
-  await page.locator('#mobile-menu .mobile-menu__nav a[href="/#projects"]').tap()
-  await page.waitForURL((url) => url.pathname === '/' && url.hash === '#projects', { timeout: 8000 })
+  await page.locator('#mobile-menu .mobile-menu__nav a[href="/projects"]').tap()
+  await page.waitForURL((url) => url.pathname === '/projects', { timeout: 8000 })
   await page.waitForLoadState('networkidle')
-  await page.waitForTimeout(1500)
+  await page.waitForFunction(() => !document.querySelector('.page-transition') && !document.documentElement.classList.contains('is-transitioning'), null, { timeout: 4000 })
   const afterNav = await page.evaluate(() => ({
     expanded: document.querySelector('.menu-toggle').getAttribute('aria-expanded'),
     menuHidden: getComputedStyle(document.getElementById('mobile-menu')).visibility,
     bodyLocked: document.body.classList.contains('menu-open'),
-    projectsTop: Math.round(document.getElementById('projects').getBoundingClientRect().top),
+    path: location.pathname,
+    h1: document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim(),
   }))
   assert(afterNav.expanded === 'false' && afterNav.menuHidden === 'hidden' && !afterNav.bodyLocked, 'mobile: menu closes after tapping Projects')
-  assert(afterNav.projectsTop >= 40 && afterNav.projectsTop <= 180, `mobile: Projects link lands on homepage section (top=${afterNav.projectsTop}px)`)
+  assert(afterNav.path === '/projects' && afterNav.h1 === 'Projects', `mobile: Projects link opens the Projects page (${afterNav.path}, ${afterNav.h1})`)
   assert(errors.length === 0, `mobile menu: no console/page errors (${errors.join(' | ')})`)
   report.mobileMenu = { openState, closed, afterNav, errors }
   await context.close()

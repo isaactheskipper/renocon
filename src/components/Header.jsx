@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { contact, HOME_PATH, navigationFor } from '../data/content'
+import ArrowIcon from './ArrowIcon'
+import { contact, CONTACT_PATH, HOME_PATH, navigationFor } from '../data/content'
 import { logoSrc, logoSrcSet } from '../data/images'
 
 export default function Header({ page = 'home', overlay = false, dark = false }) {
@@ -116,10 +117,10 @@ export default function Header({ page = 'home', overlay = false, dark = false })
             {overlay ? <p className="site-header__locale">Nairobi, Kenya</p> : null}
 
             {useWordmark ? (
-              <a className="site-header__enquire" href={`mailto:${contact.email}`}>
+              <a className="site-header__enquire" href={CONTACT_PATH}>
                 <span>Enquire</span>
                 <span className="site-header__enquire-arrow" aria-hidden="true">
-                  ↗
+                  <ArrowIcon />
                 </span>
               </a>
             ) : null}
@@ -197,7 +198,7 @@ export default function Header({ page = 'home', overlay = false, dark = false })
                   <span className="mobile-menu__num">0{index + 1}</span>
                   <span className="mobile-menu__link-label">{item.label}</span>
                   <span className="mobile-menu__arrow" aria-hidden="true">
-                    ↗
+                    <ArrowIcon />
                   </span>
                 </a>
               </li>

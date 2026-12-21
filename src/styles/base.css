@@ -203,6 +203,15 @@ footer[id] {
   color: rgba(242, 236, 225, 0.7);
 }
 
+/* Inline SVG arrow (components/ArrowIcon.jsx). Sized in em so it follows the
+   font-size of the arrow span it replaces; colour comes from currentColor. */
+.arrow-icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
 .cta-link {
   position: relative;
   display: inline-flex;

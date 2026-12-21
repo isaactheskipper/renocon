@@ -1,20 +1,16 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
 import ProjectsPage from './pages/ProjectsPage'
+import ContactPage from './pages/ContactPage'
+import { initPageTransitions, pageFromPathname } from './lib/pageTransitions'
 
-// The site has four server-backed URLs: `/` (homepage), `/about`, `/services`
-// and `/projects`. Navigation uses regular links, so direct visits, refreshes
-// and the back / forward buttons all work without a client-side router
-// dependency.
-function pageFromLocation() {
-  const path = window.location.pathname.replace(/\/+$/, '')
-  if (/\/about$/.test(path)) return 'about'
-  if (/\/services$/.test(path)) return 'services'
-  if (/\/projects$/.test(path)) return 'projects'
-  return 'home'
-}
+// The site has five server-backed URLs: `/` (homepage), `/about`, `/services`,
+// `/projects` and `/contact`. Navigation uses regular links, so direct visits,
+// refreshes and the back / forward buttons all work without a client-side
+// router dependency. Internal page changes are enhanced in place with a page
+// transition; the URL and browser history stay authoritative.
 
 const META = {
   home: {
@@ -37,10 +33,25 @@ const META = {
     description:
       'Projects gallery for the Renocon redesign concept — kitchens, wardrobes, CNC services and office furniture photographed across completed work.',
   },
+  contact: {
+    title: 'Contact — Renocon Ltd | Redesign concept',
+    description:
+      'Contact the Renocon redesign concept about kitchens, wardrobes, CNC services, furniture, interior fit-outs and bespoke joinery in Nairobi, Kenya.',
+  },
 }
 
 export default function App() {
-  const page = pageFromLocation()
+  const [page, setPage] = useState(() => pageFromPathname(window.location.pathname))
+  const pageRef = useRef(page)
+  pageRef.current = page
+
+  useEffect(() => {
+    const controller = initPageTransitions({
+      setPage,
+      getPage: () => pageRef.current,
+    })
+    return () => controller.destroy()
+  }, [])
 
   useEffect(() => {
     const meta = META[page] ?? META.home
@@ -75,7 +86,8 @@ export default function App() {
     // Retry once the page is on screen (respecting scroll-margin-top).
     let hashFrame
     const hash = window.location.hash
-    if (hash.length > 1) {
+    const isTransitioning = document.documentElement.classList.contains('is-transitioning')
+    if (hash.length > 1 && !isTransitioning) {
       const id = decodeURIComponent(hash.slice(1))
       hashFrame = window.requestAnimationFrame(() => {
         document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
@@ -91,5 +103,6 @@ export default function App() {
   if (page === 'about') return <AboutPage />
   if (page === 'services') return <ServicesPage />
   if (page === 'projects') return <ProjectsPage />
+  if (page === 'contact') return <ContactPage />
   return <HomePage />
 }

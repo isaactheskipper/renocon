@@ -24,6 +24,35 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
+.enquiry__panel--compact {
+  padding-top: clamp(24px, 3vw, 44px);
+}
+
+.enquiry__compact-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  flex-wrap: wrap;
+  padding-bottom: clamp(18px, 2.2vw, 28px);
+  border-bottom: 1px solid var(--line);
+}
+
+.enquiry__compact-note {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.enquiry__panel--compact .enquiry__cols {
+  margin-top: clamp(22px, 2.8vw, 36px);
+  padding-top: 0;
+  border-top: 0;
+}
+
 .enquiry__top {
   display: flex;
   align-items: flex-end;

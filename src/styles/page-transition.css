@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Website-wide page transition
+   Reference concept: outgoing page recedes behind a dark veil while the
+   destination page rises from below the viewport. Motion is driven in JS with
+   the Web Animations API; these rules only provide the layer scaffolding and
+   the scroll lock used while a transition is in flight.
+   ========================================================================== */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: auto;
+  touch-action: none;
+  overscroll-behavior: contain;
+  contain: layout paint style;
+}
+
+.page-transition__outgoing {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--charcoal);
+}
+
+.page-transition__outgoing-inner {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.page-transition__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--charcoal);
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.page-transition__incoming {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  overflow: hidden;
+  pointer-events: none;
+  touch-action: none;
+  will-change: transform;
+}
+
+.page-transition__spacer {
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Scroll stays locked by intercepting wheel / touch / scroll keys in JS and
+   by the full-viewport transition layer. We deliberately leave the root's
+   overflow untouched so classic scrollbars keep their width and the page
+   layout never shifts by 15px while a transition runs. */
+html.is-transitioning {
+  overscroll-behavior: none;
+}
+
+html.is-transitioning body {
+  overscroll-behavior: none;
+  touch-action: none;
+}

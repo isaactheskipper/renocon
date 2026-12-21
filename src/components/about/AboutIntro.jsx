@@ -1,3 +1,4 @@
+import ArrowIcon from '../ArrowIcon'
 import Picture from '../Picture'
 import { HOME_PATH } from '../../data/content'
 
@@ -41,7 +42,7 @@ export default function AboutIntro() {
             <a className="cta-link cta-link--lg" href={`${HOME_PATH}#projects`}>
               <span>Explore our work</span>
               <span className="cta-link__arrow" aria-hidden="true">
-                ↗
+                <ArrowIcon />
               </span>
             </a>
           </div>

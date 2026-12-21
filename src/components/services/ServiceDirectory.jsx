@@ -1,3 +1,4 @@
+import ArrowIcon from '../ArrowIcon'
 import { directory } from '../../data/services'
 
 // SECTION 02 — Service directory: five aligned entries with number, name,
@@ -35,7 +36,7 @@ export default function ServiceDirectory() {
                   <span className="svc-dir__name">{item.name}</span>
                   <span className="svc-dir__copy">{item.copy}</span>
                   <span className="svc-dir__arrow" aria-hidden="true">
-                    ↓
+                    <ArrowIcon direction="down" />
                   </span>
                 </a>
               </li>

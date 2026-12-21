@@ -1,3 +1,4 @@
+import ArrowIcon from '../ArrowIcon'
 import Picture from '../Picture'
 import { servicesIntro } from '../../data/services'
 
@@ -35,7 +36,7 @@ export default function ServicesIntro() {
             <a className="cta-link cta-link--lg svc-intro__jump" href="#directory">
               <span>{jump}</span>
               <span className="cta-link__arrow" aria-hidden="true">
-                ↓
+                <ArrowIcon direction="down" />
               </span>
             </a>
           </div>

@@ -1,4 +1,6 @@
+import ArrowIcon from '../ArrowIcon'
 import Picture from '../Picture'
+import { CONTACT_PATH } from '../../data/content'
 import { kitchens } from '../../data/services'
 
 // SECTION 03 — 01 Kitchens. Warm, earthy editorial treatment: oversized
@@ -35,10 +37,10 @@ export default function KitchensSection() {
                 <li key={tag}>{tag}</li>
               ))}
             </ul>
-            <a className="cta-link cta-link--lg" href="#contact">
+            <a className="cta-link cta-link--lg" href={CONTACT_PATH}>
               <span>{cta}</span>
               <span className="cta-link__arrow" aria-hidden="true">
-                ↗
+                <ArrowIcon />
               </span>
             </a>
           </div>
