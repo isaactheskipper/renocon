@@ -4,27 +4,42 @@ import Picture from './Picture'
 
 // Initial loading plate — a Renocon adaptation of the “Modernist” reference:
 // a cream plate inset on the charcoal canvas with a centred `REN( )CON` mark.
-// The first O is a parenthesised media slot: the hero photo chip swaps to a
-// two-line micro-caption, the real hero photograph rises as a curtain inside
-// the plate, then the plate opens to full-bleed and fades into the hero.
+// The first O is a parenthesised media slot: the chip swaps to a two-line
+// micro-caption, the real hero photograph rises as a curtain inside the plate,
+// then the plate opens to full-bleed and fades into the hero.
 //
 // The inline head script in index.html decides eligibility before first paint
 // (home route, no deep-link hash, fresh session, motion allowed, no saveData)
 // and adds `html.intro-pending` + `window.__renoconIntroPending`. React only
 // claims the intro when that handshake is present, so a reload mid-intro (with
 // the session flag already written) never replays it.
-
+//
+// Timeline (ms from mount):
+//   320   chip → micro-caption (is-caption)
+//   900   curtain begins to rise (is-rising), gated on the curtain image
+//   ~2600 plate fully open as a composed title card (is-unlocking/is-scrim)
+//   3300  handoff begins (is-leaving), html.intro-reveal → hero UI reveals
+//   3500  loader unmounts at the earliest (MIN_VISIBLE_MS)
+// The loader stays visible ≥ 3500ms and the homepage only reveals after that
+// AND the essential homepage resources (hero image decode + webfonts) are
+// ready. If resources are slow the loader holds longer; an 8s cap prevents an
+// indefinite wait for nonessential resources. The handoff fade is scheduled to
+// begin late (3300ms) and the curtain rise is stretched so the plate reads as
+// an intentional title card rather than a frozen frame.
+//
 const SESSION_KEY = 'renocon:intro'
 
-// Timeline (ms from mount). Total settled ≈ 1.48s, loader unmounts at 1.12s.
-const CAPTION_AT = 160 // chip swaps to micro-caption
-const RISE_AT = 260 // earliest curtain start (after image readiness check)
-const RISE_LATEST_AT = 520 // hard cap: never wait longer than this for the photo
-const RISE_MAX_MS = 700 // reference rise duration
-const RISE_MIN_MS = 400 // compressed duration when the image starts late
-const HANDOFF_AT = 960 // loader starts fading; hero UI reveal begins
-const FADE_MS = 160 // loader fade
-const FINISH_AT = 1480 // intro-reveal → intro-done, base hero rules restored
+const CAPTION_AT = 320 // chip swaps to micro-caption
+const RISE_AT = 900 // earliest curtain start (after image readiness check)
+const RISE_LATEST_AT = 1500 // hard cap: never wait longer than this for the photo
+const RISE_MAX_MS = 1700 // reference rise duration
+const RISE_MIN_MS = 800 // compressed duration when the image starts late
+const RISE_TARGET_AT = 2600 // curtain fully risen; plate open as title card
+const SCHEDULED_LEAVE_AT = 3300 // plate holds as title card until handoff begins
+const MIN_VISIBLE_MS = 3500 // loader stays visible at least this long
+const FADE_MS = 160 // loader fade out (matches the CSS opacity transition)
+const FINISH_BUFFER_MS = 200 // settle after the loader disappears
+const ESSENTIAL_CAP_MS = 8000 // never wait indefinitely for resources
 
 const SCROLL_KEYS = new Set([
   'ArrowUp',
@@ -55,6 +70,44 @@ function introEligible() {
   if (window.__renoconIntroPending !== true) return false
   if (prefersReducedMotion() || savesData()) return false
   return true
+}
+
+// Preload the essential homepage resources: the hero image (shared with the
+// intro curtain so it comes from cache) and the webfonts. Resolves with the
+// elapsed ms from when preloading started, or after ESSENTIAL_CAP_MS so we
+// never wait indefinitely for slow/nonessential resources.
+function loadEssentialResources() {
+  const base =
+    typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+      ? import.meta.env.BASE_URL
+      : '/'
+  const heroWebp = `${base}images/lounge-timber-panelling-1920.webp`
+  const heroJpg = `${base}images/lounge-timber-panelling-1920.jpg`
+
+  const imageReady = new Promise((resolve) => {
+    const img = new Image()
+    img.src = heroWebp
+    img.onload = async () => {
+      if (typeof img.decode === 'function') {
+        try {
+          await img.decode()
+        } catch {
+          // decode failed but image loaded; treat as ready.
+        }
+      }
+      resolve()
+    }
+    img.onerror = () => {
+      const fb = new Image()
+      fb.src = heroJpg
+      fb.onload = fb.onerror = () => resolve()
+    }
+  })
+
+  return Promise.race([
+    Promise.all([imageReady, document.fonts?.ready ?? Promise.resolve()]),
+    new Promise((resolve) => setTimeout(resolve, ESSENTIAL_CAP_MS)),
+  ])
 }
 
 export default function Intro() {
@@ -104,6 +157,7 @@ export default function Intro() {
     let unlocked = false
     let stopped = false
     let riseStarted = false
+    let essentialElapsed = null
 
     const timers = new Set()
     const cleanups = []
@@ -187,7 +241,7 @@ export default function Intro() {
     // --- Caption swap ------------------------------------------------------
     schedule(CAPTION_AT, () => node.classList.add('is-caption'))
 
-    // --- Photo curtain rise (gated on image readiness, capped at 520ms) ----
+    // --- Photo curtain rise (gated on image readiness, capped at 1400ms) ----
     const curtainImg = node.querySelector('.intro__curtain img')
 
     const beginRise = () => {
@@ -195,10 +249,10 @@ export default function Intro() {
       riseStarted = true
       const elapsed = performance.now() - startTime
       const riseAt = Math.max(RISE_AT, Math.min(RISE_LATEST_AT, elapsed))
-      // Keep the seal aligned with the handoff even when the image starts late.
+      // Keep the rise aligned so it completes as the title card forms.
       const duration = Math.max(
         RISE_MIN_MS,
-        Math.min(RISE_MAX_MS, HANDOFF_AT - riseAt),
+        Math.min(RISE_MAX_MS, RISE_TARGET_AT - riseAt),
       )
       node.style.setProperty('--intro-rise-dur', `${duration}ms`)
       node.classList.add('is-rising')
@@ -238,6 +292,33 @@ export default function Intro() {
       }
     })
 
+    // --- Essential resources: gate the handoff on hero image + fonts -------
+    loadEssentialResources().then(() => {
+      essentialElapsed = performance.now() - startTime
+      maybeScheduleLeave()
+    })
+
+    const maybeScheduleLeave = () => {
+      if (cancelled || essentialElapsed == null) return
+      const elapsed = performance.now() - startTime
+      // Leave begins at the scheduled title-card hold, but never before the
+      // essential resources are ready.
+      const leaveAt = Math.max(SCHEDULED_LEAVE_AT, essentialElapsed)
+      // The loader must stay visible at least MIN_VISIBLE_MS from mount.
+      const visibleUntil = Math.max(leaveAt + FADE_MS, MIN_VISIBLE_MS)
+      const leaveDelay = Math.max(0, leaveAt - elapsed)
+      const hideDelay = Math.max(0, visibleUntil - elapsed)
+
+      schedule(leaveDelay, () => {
+        node.classList.add('is-leaving')
+        unlock()
+        html.classList.remove('intro-pending')
+        html.classList.add('intro-reveal')
+      })
+      schedule(hideDelay, () => setVisible(false))
+      schedule(hideDelay + FINISH_BUFFER_MS, finish)
+    }
+
     // --- Handoff: fade the loader while the hero UI reveals ---------------
     const finish = () => {
       stopWatching()
@@ -246,15 +327,6 @@ export default function Intro() {
       settleHeroes()
       html.classList.remove('intro-reveal', 'intro-pending')
     }
-
-    schedule(HANDOFF_AT, () => {
-      node.classList.add('is-leaving')
-      unlock()
-      html.classList.remove('intro-pending')
-      html.classList.add('intro-reveal')
-      schedule(FADE_MS, () => setVisible(false))
-      schedule(FINISH_AT - HANDOFF_AT, finish)
-    })
 
     return () => {
       cancelled = true

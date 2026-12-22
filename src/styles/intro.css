@@ -259,27 +259,47 @@ html.intro-pending .site-header--overlay {
   opacity: 0;
 }
 
-/* Handoff — loader fades over the hero photo while the UI reveals. */
+/* Handoff — loader fades over the hero photo while the UI reveals.
+   The curtain and the hero background are the same photograph, so the photo
+   is fully present from the first frame of the exit and the headline starts
+   on that same frame (0ms apart — the background is never on screen alone
+   ahead of the words). Supporting copy follows at +120ms, the bottom labels
+   and header at +160/+180ms, and the CTA at +220ms; every element has
+   finished by ~500ms, well inside the ~700–900ms settle window, so the hero
+   reads as one composed transition rather than a sequence of arrivals. */
 
 html.intro-reveal .hero__word {
-  animation: introWordRise 540ms var(--ease-out) both,
-    introWordClip 340ms cubic-bezier(0.2, 0.25, 0.2, 0.95) both;
+  animation: introWordRise 420ms var(--ease-out) both,
+    introWordClip 300ms cubic-bezier(0.2, 0.25, 0.2, 0.95) both;
 }
 
 html.intro-reveal .hero__title {
-  animation: introFadeUp 480ms var(--ease-out) 40ms both;
+  animation: introFadeUp 440ms var(--ease-out) both;
 }
 
+/* The intro block itself stays at rest; its children carry the stagger so
+   the supporting paragraph and the CTA link can enter independently. */
+
 html.intro-reveal .hero__intro {
-  animation: introFadeUp 440ms var(--ease-out) 100ms both;
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+html.intro-reveal .hero__intro > p {
+  animation: introFadeUp 320ms var(--ease-out) 120ms both;
+}
+
+html.intro-reveal .hero__link {
+  animation: introFadeUp 280ms var(--ease-out) 220ms both;
 }
 
 html.intro-reveal .hero__meta {
-  animation: introFadeUp 400ms var(--ease-out) 120ms both;
+  animation: introFadeUp 300ms var(--ease-out) 160ms both;
 }
 
 html.intro-reveal .site-header--overlay {
-  animation: introHeaderFade 400ms var(--ease-out) 140ms both;
+  animation: introHeaderFade 280ms var(--ease-out) 180ms both;
 }
 
 /* Settled — hold the hero at rest and prevent the base entrance replaying.
@@ -319,7 +339,7 @@ html.intro-reveal .site-header--overlay {
 @keyframes introFadeUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -333,5 +353,24 @@ html.intro-reveal .site-header--overlay {
   }
   to {
     opacity: 1;
+  }
+}
+
+/* Reduced motion — the intro never runs in this mode (eligibility gate above
+   plus the toggle-time abort), but if reveal classes ever persisted the hero
+   must settle composed rather than stay hidden or animate. */
+
+@media (prefers-reduced-motion: reduce) {
+  html.intro-reveal .hero__word,
+  html.intro-reveal .hero__title,
+  html.intro-reveal .hero__intro,
+  html.intro-reveal .hero__intro > p,
+  html.intro-reveal .hero__link,
+  html.intro-reveal .hero__meta,
+  html.intro-reveal .site-header--overlay {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
   }
 }

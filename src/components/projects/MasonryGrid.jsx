@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { projectsImageBase } from '../../data/projects'
 
 // Column counts, gutters and slightly varied column widths, keyed on the
@@ -59,20 +59,74 @@ function computeLayout(items, width) {
   return { placed, height: round2(Math.max(...heights) - gap) }
 }
 
+// Fires (id, 'ready' | 'failed') once a grid photograph has settled. Consumed
+// by ProjectImage; ProjectLightbox renders ProjectImage without this provider
+// and is left untouched.
+const ImageReadinessContext = createContext(null)
+
 /**
  * Responsive project photograph. WebP source with JPEG fallback; the grid
  * crops via object-fit with the focal position from the manifest, while the
  * lightbox passes no crop and shows the complete frame.
+ *
+ * Props stay compatible with ProjectLightbox. Readiness is tracked internally
+ * and reported through ImageReadinessContext when one is provided.
  */
 export function ProjectImage({ item, sizes, eager = false, className = '', alt = '', imgStyle }) {
   const largest = item.widths[item.widths.length - 1]
   const srcSet = (ext) =>
     item.widths.map((w) => `${projectsImageBase}/${item.id}-${w}.${ext} ${w}w`).join(', ')
+  const register = useContext(ImageReadinessContext)
+  const imgRef = useRef(null)
+
+  useEffect(() => {
+    const img = imgRef.current
+    if (!img || !register) return undefined
+
+    let settled = false
+    const mark = (status) => {
+      if (settled) return
+      settled = true
+      register(item.id, status)
+    }
+
+    const onLoad = async () => {
+      try {
+        if (typeof img.decode === 'function') {
+          await img.decode()
+        } else if (!img.complete || !img.naturalWidth) {
+          return
+        }
+      } catch {
+        mark('failed')
+        return
+      }
+      mark('ready')
+    }
+
+    const onError = () => mark('failed')
+
+    // Already complete (cache hit) before listeners attach — settle directly.
+    if (img.complete && img.naturalWidth > 0) {
+      void onLoad()
+    } else {
+      img.addEventListener('load', onLoad)
+      img.addEventListener('error', onError)
+    }
+
+    return () => {
+      img.removeEventListener('load', onLoad)
+      img.removeEventListener('error', onError)
+    }
+    // imgRef is a stable ref (its .current is the persistent <img> element);
+    // the effect only needs to re-run when the readiness register or the item
+    // identity changes. `img` itself is scoped to this callback, not render.
+  }, [register, item.id])
 
   return (
     <picture className={className}>
-      <source type="image/webp" srcSet={srcSet('webp')} sizes={sizes} />
       <img
+        ref={imgRef}
         src={`${projectsImageBase}/${item.id}-${largest}.jpg`}
         srcSet={srcSet('jpg')}
         sizes={sizes}
@@ -89,9 +143,10 @@ export function ProjectImage({ item, sizes, eager = false, className = '', alt =
   )
 }
 
-export default function MasonryGrid({ items, onOpen }) {
+export default function MasonryGrid({ items, onOpen, onBatchSettled }) {
   const gridRef = useRef(null)
   const [width, setWidth] = useState(0)
+  const [settled, setSettled] = useState({ ready: new Set(), failed: new Set() })
 
   useLayoutEffect(() => {
     const element = gridRef.current
@@ -110,39 +165,81 @@ export default function MasonryGrid({ items, onOpen }) {
   const layout = useMemo(() => computeLayout(items, width), [items, width])
   const ready = width > 0
 
+  const register = useCallback((id, status) => {
+    setSettled((prev) => {
+      const ready = new Set(prev.ready)
+      const failed = new Set(prev.failed)
+      ready.delete(id)
+      failed.delete(id)
+      if (status === 'ready') ready.add(id)
+      else failed.add(id)
+      return { ready, failed }
+    })
+  }, [])
+
+  const isReady = (id) => settled.ready.has(id)
+  const isFailed = (id) => settled.failed.has(id)
+
+  // The initial visible batch: boxes whose top edge sits within the first
+  // viewport height at initial layout. The loader lifts only once all of
+  // these have settled (ready or failed), or the 4s cap in ProjectsGallery.
+  const viewportHeight = typeof window !== 'undefined' ? window.innerHeight : 0
+
+  const viewportIds = useMemo(() => {
+    if (!viewportHeight || !layout.placed.length) return []
+    return layout.placed
+      .filter((box) => box.y < viewportHeight && box.y + box.h > 0)
+      .map((_, index) => items[index]?.id)
+      .filter(Boolean)
+  }, [layout, items, viewportHeight])
+
+  const batchSettled =
+    viewportIds.length > 0 && viewportIds.every((id) => isReady(id) || isFailed(id))
+
+  const prevBatchSettled = useRef(batchSettled)
+  useEffect(() => {
+    if (prevBatchSettled.current === batchSettled) return
+    prevBatchSettled.current = batchSettled
+    if (batchSettled && typeof onBatchSettled === 'function') onBatchSettled()
+  }, [batchSettled, onBatchSettled])
+
   return (
-    <div
-      className="masonry"
-      ref={gridRef}
-      style={ready ? { height: `${layout.height}px` } : undefined}
-    >
-      {ready
-        ? layout.placed.map((position, index) => {
-            const item = items[index]
-            const eager = index < 10
-            return (
-              <button
-                key={item.id}
-                type="button"
-                className="masonry__item"
-                style={{
-                  width: `${position.w}px`,
-                  height: `${position.h}px`,
-                  transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-                  '--item-delay': `${Math.min(index, 12) * 26}ms`,
-                  '--item-pos': item.position,
-                }}
-                onClick={(event) => onOpen(item.id, event.currentTarget)}
-                aria-label={`View ${item.categoryLabel} photograph: ${item.title}`}
-              >
-                <ProjectImage item={item} sizes={GRID_SIZES} eager={eager} />
-                <span className="masonry__label" aria-hidden="true">
-                  {item.categoryLabel}
-                </span>
-              </button>
-            )
-          })
-        : null}
-    </div>
+    <ImageReadinessContext.Provider value={register}>
+      <div
+        className="masonry"
+        ref={gridRef}
+        style={ready ? { height: `${layout.height}px` } : undefined}
+      >
+        {ready
+          ? layout.placed.map((position, index) => {
+              const item = items[index]
+              const eager = index < 10
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="masonry__item"
+                  data-ready={isReady(item.id) ? '' : undefined}
+                  data-failed={isFailed(item.id) ? '' : undefined}
+                  style={{
+                    width: `${position.w}px`,
+                    height: `${position.h}px`,
+                    transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
+                    '--item-delay': `${Math.min(index, 12) * 26}ms`,
+                    '--item-pos': item.position,
+                  }}
+                  onClick={(event) => onOpen(item.id, event.currentTarget)}
+                  aria-label={`View ${item.categoryLabel} photograph: ${item.title}`}
+                >
+                  <ProjectImage item={item} sizes={GRID_SIZES} eager={eager} />
+                  <span className="masonry__label" aria-hidden="true">
+                    {item.categoryLabel}
+                  </span>
+                </button>
+              )
+            })
+          : null}
+      </div>
+    </ImageReadinessContext.Provider>
   )
 }

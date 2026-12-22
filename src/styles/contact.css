@@ -879,6 +879,224 @@
 }
 
 /* ==========================================================================
+   Mobile step-by-step enquiry wizard
+   Rendered by React only at ≤640px (the breakpoint where .contact-fields
+   already collapses to one column), so these styles never apply on desktop
+   or tablet. Reuses the existing cream sheet, uppercase micro-typography,
+   thin rules and pill buttons — no new visual language.
+   ========================================================================== */
+
+.contact-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-steps__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding-top: 9px;
+  border-top: 2px solid var(--line-strong);
+  transition: border-color 0.3s var(--ease);
+}
+
+.contact-steps__item.is-active {
+  border-top-color: var(--red);
+}
+
+.contact-steps__item.is-done {
+  border-top-color: var(--ink);
+}
+
+.contact-steps__num {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+.contact-steps__item.is-active .contact-steps__num {
+  color: var(--ink);
+}
+
+.contact-steps__label {
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Step panel — fast, restrained enter transition -------------------------------- */
+
+.contact-step--forward {
+  animation: contact-step-in-forward 0.2s var(--ease) both;
+}
+
+.contact-step--back {
+  animation: contact-step-in-back 0.2s var(--ease) both;
+}
+
+@keyframes contact-step-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes contact-step-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.contact-step__head {
+  margin-bottom: 20px;
+}
+
+.contact-step__count {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-step__title {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-weight: 330;
+  font-size: clamp(1.65rem, 6.6vw, 2.05rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.contact-step__title:focus {
+  outline: none;
+}
+
+.contact-step__title:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+.contact-step__copy {
+  margin-top: 8px;
+  max-width: 42ch;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Step navigation ---------------------------------------------------------------- */
+
+.contact-step-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.contact-step-nav__next {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.contact-step-nav__back {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.contact-step-nav__back:hover,
+.contact-step-nav__back:focus-visible {
+  color: var(--red-deep);
+  border-color: var(--red);
+}
+
+.contact-step-nav__back:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* On the final step the submission actions follow the Back button directly. */
+.contact-step .contact-actions {
+  margin-top: 12px;
+}
+
+/* Wizard-specific tightening at the smallest sizes ------------------------------ */
+
+@media (max-width: 390px) {
+  .contact-steps {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .contact-steps__num {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .contact-steps__label {
+    font-size: 8.5px;
+    letter-spacing: 0.11em;
+  }
+
+  .contact-step__title {
+    font-size: 1.55rem;
+  }
+
+  .contact-step__copy {
+    font-size: 13px;
+  }
+
+  .contact-step-nav__back {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ==========================================================================
    Responsive — 1040 / 768 / 640 / 560 / 390 / 360 / 320
    ========================================================================== */
 
@@ -1280,6 +1498,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .contact-spinner {
+    animation: none;
+  }
+
+  .contact-step--forward,
+  .contact-step--back {
     animation: none;
   }
 
