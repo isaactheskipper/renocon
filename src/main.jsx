@@ -25,6 +25,7 @@ import './styles/about-defines.css'
 import './styles/about-capabilities.css'
 import './styles/about-closing.css'
 import './styles/page-transition.css'
+import './styles/intro.css'
 import './styles/contact.css'
 
 createRoot(document.getElementById('root')).render(

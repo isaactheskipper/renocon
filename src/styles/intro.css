@@ -1,0 +1,337 @@
+/* ==========================================================================
+   Intro loading plate + hero reveal handoff
+   --------------------------------------------------------------------------
+   Charcoal canvas, warm ivory plate inset by --frame, centred REN( )CON mark
+   with the first O as a parenthesised media slot. The chip swaps to a two-line
+   caption, the real hero photo rises as a curtain, then the plate clip-path
+   opens to full-bleed and fades into the hero underneath.
+   ========================================================================== */
+
+.intro {
+  --intro-burgundy: #7a1f1a;
+  --intro-rise-dur: 700ms;
+  position: fixed;
+  inset: 0;
+  z-index: 200; /* above the overlay header (60) / menu (90), below .page-transition (1000) */
+  overflow: hidden;
+  background: var(--charcoal);
+  pointer-events: auto;
+  contain: layout paint style;
+  overscroll-behavior: none;
+  opacity: 1;
+  transition: opacity 160ms linear;
+}
+
+.intro.is-leaving {
+  opacity: 0;
+}
+
+.intro__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--charcoal);
+  clip-path: inset(var(--frame) round clamp(10px, 1.1vw, 16px));
+  transition: clip-path 340ms var(--ease-out);
+}
+
+.intro.is-unlocking .intro__stage {
+  clip-path: inset(0 round 0);
+}
+
+.intro__plate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+}
+
+/* Centred wordmark ------------------------------------------------------- */
+
+.intro__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(38px, 7.8vw, 148px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  transform: translateY(0);
+  transition: transform var(--intro-rise-dur) cubic-bezier(0.2, 0.25, 0.2, 0.95);
+  will-change: transform;
+}
+
+.intro.is-rising .intro__mark {
+  transform: translateY(-34svh); /* pushed up at ~0.35× the curtain travel */
+}
+
+.intro.is-leaving .intro__mark,
+.intro.is-leaving .intro__curtain {
+  will-change: auto;
+}
+
+.intro__paren {
+  color: var(--red);
+  font-weight: 500;
+  font-size: 1.02em;
+  line-height: 0.8;
+}
+
+.intro__slot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 0.86em;
+  margin: 0 0.06em;
+  overflow: hidden; /* masks the caption while the slot widens on small screens */
+  transition: width 180ms var(--ease);
+}
+
+/* Caption state: parens relax to hug the micro-caption. The clamps keep the
+   caption (7–10px) from spilling on small screens while stopping the slot
+   growing past the capped caption size on wide ones. */
+.intro.is-caption .intro__slot {
+  width: max(5.5rem, min(1.42em, 7rem));
+}
+
+.intro__chip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.intro__chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 22% 18%;
+  border-radius: 0.09em;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 100ms ease, transform 160ms var(--ease);
+}
+
+.intro.is-caption .intro__chip img {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.intro__caption {
+  position: relative;
+  display: grid;
+  gap: 0.12em;
+  font-family: var(--sans);
+  font-size: clamp(7px, 0.14em, 10px);
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  color: rgba(25, 22, 19, 0.72);
+  opacity: 0;
+  transform: translateY(0.2em);
+  transition: opacity 120ms ease, transform 160ms var(--ease);
+  white-space: nowrap;
+}
+
+.intro.is-caption .intro__caption {
+  opacity: 1;
+  transform: none;
+}
+
+.intro__caption-line {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.intro__caption-serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.intro__caption-dot {
+  color: var(--intro-burgundy);
+}
+
+/* Rising photo curtain --------------------------------------------------- */
+
+.intro__curtain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--cream-2);
+  transform: translateY(100%);
+  transition: transform var(--intro-rise-dur) cubic-bezier(0.2, 0.25, 0.2, 0.95);
+  will-change: transform;
+}
+
+.intro.is-rising .intro__curtain {
+  transform: translateY(0);
+}
+
+.intro__photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.intro__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-pos);
+  transform: scale(1.05);
+  transition: transform var(--intro-rise-dur) var(--ease-out);
+}
+
+.intro.is-rising .intro__photo img {
+  transform: scale(1);
+}
+
+.intro__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-scrim);
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.intro.is-scrim .intro__scrim {
+  opacity: 1;
+}
+
+/* Responsive wordmark ---------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .intro__mark {
+    font-size: clamp(32px, 7.6vw, 60px);
+  }
+}
+
+@media (max-width: 560px) {
+  .intro__mark {
+    font-size: clamp(26px, 8vw, 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Hero gating while the intro runs
+   --------------------------------------------------------------------------
+   The real page stays laid out underneath the fixed loader (no CLS, fonts and
+   wordmark fitting resolve behind the plate), but its entrance animations must
+   not play behind the loader. On non-intro visits none of these classes exist,
+   so the original hero animations run unchanged.
+   ========================================================================== */
+
+html.intro-pending .hero__bg img,
+html.intro-reveal .hero__bg img,
+.hero.intro-done .hero__bg img {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+html.intro-pending .hero__title,
+html.intro-pending .hero__intro,
+html.intro-pending .hero__meta,
+html.intro-pending .hero__word,
+html.intro-pending .site-header--overlay {
+  animation: none;
+  opacity: 0;
+}
+
+/* Handoff — loader fades over the hero photo while the UI reveals. */
+
+html.intro-reveal .hero__word {
+  animation: introWordRise 540ms var(--ease-out) both,
+    introWordClip 340ms cubic-bezier(0.2, 0.25, 0.2, 0.95) both;
+}
+
+html.intro-reveal .hero__title {
+  animation: introFadeUp 480ms var(--ease-out) 40ms both;
+}
+
+html.intro-reveal .hero__intro {
+  animation: introFadeUp 440ms var(--ease-out) 100ms both;
+}
+
+html.intro-reveal .hero__meta {
+  animation: introFadeUp 400ms var(--ease-out) 120ms both;
+}
+
+html.intro-reveal .site-header--overlay {
+  animation: introHeaderFade 400ms var(--ease-out) 140ms both;
+}
+
+/* Settled — hold the hero at rest and prevent the base entrance replaying.
+   Scoped to the hero instance so a page-transition clone and a later home
+   visit behave correctly. */
+
+.hero.intro-done .hero__title,
+.hero.intro-done .hero__intro,
+.hero.intro-done .hero__meta,
+.hero.intro-done .hero__word {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+@keyframes introWordRise {
+  from {
+    opacity: 0;
+    transform: translateY(clamp(40px, 7vh, 100px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes introWordClip {
+  from {
+    clip-path: inset(0 0 42% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes introFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes introHeaderFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

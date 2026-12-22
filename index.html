@@ -24,6 +24,46 @@
         }
       })()
     </script>
+    <style>
+      /* First paint is the loader's charcoal canvas, never a white flash. */
+      html,
+      body {
+        margin: 0;
+        background: #151311;
+      }
+    </style>
+    <script>
+      // Intro eligibility, decided before first paint so the hero's entrance
+      // animations are already gated on the very first frame. Mirrors the
+      // React check in Intro.jsx: home route only, no deep-link hash, fresh
+      // browser session, motion allowed and no save-data mode. The session
+      // flag is written by React when the intro actually starts (not here),
+      // so a reload mid-intro sees it and skips the replay.
+      ;(function () {
+        try {
+          var html = document.documentElement
+          var base = '__APP_BASE__'
+          var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '')
+          var prefix = /^\/(?!$)/.test(base) ? base.replace(/\/+$/, '') : ''
+          if (prefix && path.indexOf(prefix) === 0) path = path.slice(prefix.length)
+          var isHome = !/^\/(about|services|projects|contact)$/.test(path)
+          var isDeepLink = location.hash.length > 1
+          var seen = false
+          try {
+            seen = Boolean(window.sessionStorage.getItem('renocon:intro'))
+          } catch (e) {}
+          var reduceMotion = Boolean(
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          )
+          var saveData = Boolean(navigator.connection && navigator.connection.saveData)
+          if (!isHome || isDeepLink || seen || reduceMotion || saveData) return
+          html.classList.add('intro-pending')
+          window.__renoconIntroPending = true
+        } catch (e) {
+          document.documentElement.classList.remove('intro-pending')
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

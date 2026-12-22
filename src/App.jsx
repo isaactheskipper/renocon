@@ -4,6 +4,7 @@ import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
 import ProjectsPage from './pages/ProjectsPage'
 import ContactPage from './pages/ContactPage'
+import Intro from './components/Intro'
 import { initPageTransitions, pageFromPathname } from './lib/pageTransitions'
 
 // The site has five server-backed URLs: `/` (homepage), `/about`, `/services`,
@@ -100,9 +101,20 @@ export default function App() {
     }
   }, [page])
 
-  if (page === 'about') return <AboutPage />
-  if (page === 'services') return <ServicesPage />
-  if (page === 'projects') return <ProjectsPage />
-  if (page === 'contact') return <ContactPage />
-  return <HomePage />
+  return (
+    <>
+      <Intro />
+      {page === 'about' ? (
+        <AboutPage />
+      ) : page === 'services' ? (
+        <ServicesPage />
+      ) : page === 'projects' ? (
+        <ProjectsPage />
+      ) : page === 'contact' ? (
+        <ContactPage />
+      ) : (
+        <HomePage />
+      )}
+    </>
+  )
 }
