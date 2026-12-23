@@ -1,2 +1,8 @@
 [functions.pricing-config]
 verify_jwt = false
+
+[functions.uploads]
+verify_jwt = false
+
+[functions.cleanup-uploads]
+verify_jwt = false

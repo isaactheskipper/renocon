@@ -110,47 +110,100 @@ export function fetchPricingConfig() {
   return apiRequest('/admin/pricing')
 }
 
-export function uploadFile(file, { onProgress } = {}) {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest()
-    xhr.open('POST', `${API_BASE}/builder/uploads`)
-    xhr.withCredentials = true
-    xhr.responseType = 'json'
-    xhr.upload.onprogress = (event) => {
-      if (event.lengthComputable && onProgress) {
-        onProgress(Math.min(100, Math.round((event.loaded / event.total) * 100)))
+export async function uploadFile(file, { supabaseUrl, supabaseAnonKey, onProgress } = {}) {
+  const url = supabaseUrl || import.meta.env?.VITE_SUPABASE_URL
+  const key = supabaseAnonKey || import.meta.env?.VITE_SUPABASE_ANON_KEY
+
+  if (!url || !key) {
+    throw new ApiError(
+      'Upload service is not configured. Missing Supabase environment variables.',
+      { status: 0 },
+    )
+  }
+
+  try {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const response = await fetch(`${url}/functions/v1/uploads`, {
+      method: 'POST',
+      headers: {
+        apikey: key,
+      },
+      body: formData,
+    })
+
+    const contentType = response.headers.get('content-type') || ''
+    let payload = null
+    if (contentType.includes('application/json')) {
+      try {
+        payload = await response.json()
+      } catch {
+        payload = null
       }
     }
-    xhr.onerror = () => reject(new ApiError('Upload failed. Check your connection and try again.', { status: 0 }))
-    xhr.onload = () => {
-      const payload = xhr.response || (() => {
-        try {
-          return JSON.parse(xhr.responseText || '{}')
-        } catch {
-          return {}
-        }
-      })()
-      if (xhr.status >= 200 && xhr.status < 300 && payload?.file) {
-        if (onProgress) onProgress(100)
-        resolve(payload.file)
-      } else {
-        reject(
-          new ApiError(payload?.error || 'Upload failed. Please try again.', {
-            status: xhr.status,
-          }),
-        )
-      }
+
+    if (!response.ok) {
+      throw new ApiError(
+        payload?.error || `Request failed (${response.status}). Please try again.`,
+        { status: response.status },
+      )
     }
-    const form = new FormData()
-    form.append('file', file)
-    xhr.send(form)
-  })
+
+    if (onProgress) onProgress(100)
+    return payload.file
+  } catch (error) {
+    if (error instanceof ApiError) throw error
+    throw new ApiError(
+      'We could not reach the Renocon server. Please check your connection and try again.',
+      { status: 0 },
+    )
+  }
 }
 
-export function deleteUpload(id, token) {
-  return apiRequest(`/builder/uploads/${encodeURIComponent(id)}`, {
+export function deleteUpload(id, token, { supabaseUrl, supabaseAnonKey } = {}) {
+  const url = supabaseUrl || import.meta.env?.VITE_SUPABASE_URL
+  const key = supabaseAnonKey || import.meta.env?.VITE_SUPABASE_ANON_KEY
+
+  if (!url || !key) {
+    return Promise.reject(
+      new ApiError(
+        'Upload service is not configured. Missing Supabase environment variables.',
+        { status: 0 },
+      ),
+    )
+  }
+
+  return fetch(`${url}/functions/v1/uploads/${encodeURIComponent(id)}`, {
     method: 'DELETE',
-    headers: { 'X-Upload-Token': token },
+    headers: {
+      apikey: key,
+      'X-Upload-Token': token,
+    },
+  }).then(async (response) => {
+    const contentType = response.headers.get('content-type') || ''
+    let payload = null
+    if (contentType.includes('application/json')) {
+      try {
+        payload = await response.json()
+      } catch {
+        payload = null
+      }
+    }
+
+    if (!response.ok) {
+      throw new ApiError(
+        payload?.error || `Request failed (${response.status}). Please try again.`,
+        { status: response.status },
+      )
+    }
+    return payload
+  }).catch((error) => {
+    if (error instanceof ApiError) throw error
+    throw new ApiError(
+      'We could not reach the Renocon server. Please check your connection and try again.',
+      { status: 0 },
+    )
   })
 }
 

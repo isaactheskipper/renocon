@@ -7,3 +7,6 @@ screenshots
 # Project Builder runtime data: SQLite database + private uploads
 /data/
 .env
+
+# Supabase CLI temporary metadata
+supabase/.temp/
