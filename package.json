@@ -3,16 +3,23 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Private local homepage redesign concept for Renocon Ltd — not an official website, not for publication.",
+  "description": "Private local homepage redesign concept for Renocon Ltd \u2014 not an official website, not for publication.",
   "scripts": {
     "dev": "vite --port 5173 --strictPort",
     "build": "vite build",
     "build:pages": "vite build --mode pages",
     "preview": "vite preview --port 4173 --strictPort",
     "images": "python3 scripts/optimise_images.py",
-    "images:projects": "python3 scripts/optimise_projects.py"
+    "images:projects": "python3 scripts/optimise_projects.py",
+    "server": "node server/index.mjs",
+    "start": "node server/index.mjs",
+    "admin:create": "node scripts/create-admin.mjs",
+    "test:builder": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^11.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

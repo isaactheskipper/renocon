@@ -27,6 +27,8 @@ import './styles/about-closing.css'
 import './styles/page-transition.css'
 import './styles/intro.css'
 import './styles/contact.css'
+import './styles/builder.css'
+import './styles/admin.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

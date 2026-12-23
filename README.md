@@ -4,17 +4,25 @@ A private, local-only redesign concept for **Renocon Ltd** (Nairobi): bespoke in
 furniture and architectural fit-outs.
 
 > **Status:** private concept, not an official website. Not affiliated with or authorised by
-> Renocon Ltd. It is hosted only as a `noindex, nofollow` preview on GitHub Pages. The enquiry CTA
-> opens the visitor's email client addressed to `info@renocon.biz`; there is no backend, form
-> service, analytics or tracking.
+> Renocon Ltd. The static marketing pages are hosted only as a `noindex, nofollow` preview on
+> GitHub Pages. The contact CTA opens the visitor's email client addressed to `info@renocon.biz`.
+> The Project Builder (`/builder`) is a new local Node/Express application with a SQLite database,
+> private file uploads and a protected admin dashboard; its pricing configuration is **UNAPPROVED
+> provisional** and the backend is not deployed to GitHub Pages.
 
-The site is implemented as two linked pages:
+The site is implemented as:
 
 - **Homepage (`/`)** — one continuous, editorial composition of eight sections (unchanged from the
   approved homepage design).
 - **About page (`/about`)** — five sections in the approved reference order: About Renocon, Our
   Story, What Defines Our Work, Our Capabilities and a closing statement, followed by the shared
   enquiry / footer composition.
+- **Project Builder (`/builder`)** — a five-stage project configurator and indicative quote
+  calculator (Residential/Commercial → service selection → per-service configuration → details and
+  uploads → review and formal quotation request), with a live estimate, a confirmation page at
+  `/quote?ref=…` and a protected admin dashboard at `/admin`. See
+  [`docs/PROJECT_BUILDER.md`](docs/PROJECT_BUILDER.md) for the architecture, pricing rules,
+  provisional assumptions, environment variables, email/admin setup and tests.
 
 Both use authentic Renocon photography from `~/renocon-assets-pass2`, the original Renocon logo
 artwork and self-hosted open-source fonts.
@@ -24,17 +32,29 @@ artwork and self-hosted open-source fonts.
 - **Vite 8** + **React 19** (JavaScript / JSX — no TypeScript)
 - Plain, hand-written CSS in separate files per section (`src/styles/`)
 - Vanilla `IntersectionObserver` scroll reveals and CSS transitions (no animation libraries)
-- Runtime dependencies: `react`, `react-dom` only
+- Runtime dependencies: `react`, `react-dom` (static site) plus `express`, `multer`, `nodemailer`
+  (Project Builder backend)
+- Persistence: Node 22 built-in `node:sqlite` (`data/renocon.sqlite`) and private uploads in
+  `data/uploads/` — no external database service
 - Dev dependencies: `vite`, `@vitejs/plugin-react`
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173  (strict port)
+npm run dev        # http://localhost:5173  (strict port; proxies /api to :8787)
 npm run build      # production bundle in dist/
-npm run preview    # http://localhost:4173  (strict port, serves dist/)
+npm run preview    # http://localhost:4173  (strict port, serves dist/; static only, no API)
+
+# Project Builder backend (separate terminal; required for /builder, /admin, /quote)
+npm run server     # http://localhost:8787 (API + dist/ when built)
+npm run test:builder
+node scripts/create-admin.mjs <email> <password> [name]
 ```
+
+See [`docs/PROJECT_BUILDER.md`](docs/PROJECT_BUILDER.md) for environment variables, admin and
+email setup, pricing rules and provisional assumptions. Without SMTP configuration, requests are
+still stored and email attempts are truthfully recorded as `not_configured`.
 
 `vite.config.js` uses `base: './'`, so the built site also works from any static sub-path. The
 site is an SPA rendered entirely on the client, with a tiny path check in `src/App.jsx`:
@@ -56,10 +76,11 @@ Pushes to `main` run `.github/workflows/deploy.yml`, which builds with `npm run 
 **https://isaactheskipper.github.io/renocon/**
 
 `--mode pages` switches Vite's base from `./` to `/renocon/`, so assets, images and internal links
-resolve under the repository sub-path. The build also emits `about/index.html`,
-`services/index.html` and `404.html`, so direct visits and refreshes on `/renocon/about` and
-`/renocon/services` work on Pages' static host without an SPA rewrite. Plain `npm run build` keeps
-the portable relative base for local or sub-path hosting.
+resolve under the repository sub-path. The build also emits route entry points for `about`,
+`services`, `projects`, `contact`, `builder`, `quote` and `admin` plus a `404.html` fallback, so
+direct visits and refreshes on those `/renocon/...` routes work on Pages' static host without an
+SPA rewrite. Builder, quotation and admin API calls still require the Node backend (see Known
+limitations). Plain `npm run build` keeps the portable relative base for local or sub-path hosting.
 
 ## Project map
 
@@ -72,6 +93,10 @@ scripts/
   qa/homepage-qa.mjs            Playwright visual + runtime audit (screenshots, reduced motion)
   qa/interactions-qa.mjs        Playwright interaction + overflow audit (homepage + nav to About)
   qa/about-qa.mjs               Playwright About audit: copy, routing, CTAs, responsive, a11y, motion
+  create-admin.mjs              creates a Project Builder admin user (no default credentials)
+server/                         Express 5 API, SQLite database, auth, uploads, email, static dist/
+shared/                         pure pricing config/engine, schema, validation and summaries
+tests/                          node:test suites for the pricing engine and API integration
 public/
   images/                       67 optimised derivatives (WebP + JPEG tiers, original logo PNGs)
   favicon-64.png, favicon-180.png
@@ -82,7 +107,13 @@ src/
   pages/
     HomePage.jsx                approved homepage composition (unchanged section order)
     AboutPage.jsx               About page composition: header, five sections, shared footer
-  data/content.js               navigation + `navigationFor(page)` / `servicesHref(page)`, contact, projects, services
+    BuilderPage.jsx             Project Builder wizard: steps, validation, drafts, live estimate, submit
+    QuotePage.jsx               Quotation confirmation page (`/quote?ref=…`)
+    AdminPage.jsx               Protected admin dashboard: requests, detail, status, pricing editor
+  lib/builderApi.js             Builder API client, upload progress, sessionStorage draft/confirmation
+  components/builder/           Wizard steps, per-service configurators, uploader, preview/estimate
+  data/content.js               navigation + `navigationFor(page)` / `servicesHref(page)`, contact, projects, services, builder paths
+  data/builder.js               Builder media mapping, swatches, upload accept rules, formatters
   data/about.js                 About page principles and capabilities (exact approved copy + image slugs)
   data/images.js                width tiers per image + logo paths
   components/
@@ -97,9 +128,12 @@ src/
       Capabilities.jsx          About 04 — numbered editorial capability list with supporting photos
       ClosingStatement.jsx      About 05 — oversized closing headline + red pill CTA
   assets/fonts/                 Fraunces (roman + italic) & DM Sans variable WOFF2 + OFL licences
-  styles/                       base, header, hero, about, projects, services, craft, footer, and
-                                about-intro, about-story, about-defines, about-capabilities, about-closing
+  styles/                       base, header, hero, about, projects, services, craft, footer,
+                                about-intro, about-story, about-defines, about-capabilities,
+                                about-closing, builder, admin
 docs/
+  PROJECT_BUILDER.md            Project Builder architecture, pricing rules, env vars, admin/email
+                                setup, tests, provisional assumptions and known limitations
   IMAGE_PLAN.md                 selection rationale, provenance, optimisation pipeline
   CREDITS.md                    per-image credit table generated from the provenance manifests
   QA_REPORT.md                  homepage QA matrix, results, fixes and known limitations
@@ -113,8 +147,9 @@ screenshots/                    final homepage + About captures, about-qa-result
 ## Homepage sections (`/`)
 
 1. **Header / navigation** — original Renocon logo (never redrawn) left, `ABOUT · SERVICES ·
-   PROJECTS · CONTACT` right, sticky within the thin dark outer frame. `ABOUT` opens `/about`;
-   the other items remain in-page anchors on the homepage. Below 900px the links move
+   PROJECTS · CONTACT · PROJECT BUILDER` right, sticky within the thin dark outer frame. Each link
+   opens its dedicated route (`/about`, `/services`, `/projects`, `/contact`, `/builder`). Below
+   900px the links move
    into a full-screen charcoal menu (`role="dialog"`, `inert` when closed, focus moves to the first
    link, focus trap, `Esc` closes and returns focus to the toggle, `aria-expanded`, body scroll lock).
 2. **Hero** — warm cream canvas, Fraunces headline `spaces crafted with purpose.`, the supporting
@@ -177,6 +212,47 @@ to `/#services` / `/#projects`; `CONTACT` and the closing CTA jump to `#contact`
 on About); the brand logo returns to `/`. The footer repeats the same routing and all service links
 point to `/#services`.
 
+## Project Builder & quotation backend
+
+Entry points: the main navigation (desktop navbar and mobile menu), the secondary CTA on the
+Contact intro (`Build your project & estimate`) and the Footer Explore list all link to
+`/builder`; the builder header returns to the website.
+
+- **Wizard (`/builder`)**: 1 Project type (Residential / Commercial) → 2 Services (Kitchens,
+  Wardrobes, CNC Services, Furniture, Interior Fit-outs) → 3 per-service configurators → 4 project
+  details, contact details and uploads → 5 review and **Request Formal Quotation**. Draft progress
+  is kept in `sessionStorage`; invalid steps surface field errors and focus the first issue.
+- **Layout**: editorial split-screen on desktop ≥1040px (controls on ivory left; sticky
+  photography, material swatches, specifications and live estimate on charcoal right).
+  Below 1040px it becomes a single column with a fixed, expandable estimate bar and safe-area
+  padding. Animated step transitions are disabled under `prefers-reduced-motion`.
+- **Pricing**: centralised and versioned in `shared/pricing-config.js` (seeded
+  `2026.1-provisional`, **UNAPPROVED** provisional rates). The pure `shared/pricing-engine.js`
+  powers the live preview and the server-authoritative calculation. KES formatting; contingency
+  capped at 10% only for incomplete specifications, applied once on the combined base; VAT
+  configurable and disabled by default; residential fit-outs never borrow commercial rates and are
+  referred for manual assessment; insufficient data shows "Manual assessment required" instead of
+  a total.
+- **Uploads**: JPG/PNG/WebP (magic-byte checked) and PDF up to 8 files / 10 MB each, stored
+  privately in `data/uploads/` (`0700`/`0600`) outside the web root. Each pending upload is linked
+  to its submission by id + secret token; progress, thumbnails, remove and replace are supported.
+  Attachments are only downloadable through the authenticated admin endpoint.
+- **Submission**: `POST /api/builder/quotes` validates server-side, recalculates pricing, generates
+  a unique `REN-YYYY-00001` reference transactionally, stores an immutable pricing snapshot and
+  records internal and customer email attempts. Email is sent with `nodemailer` only when SMTP is
+  configured; otherwise the attempts are stored as `not_configured` (never faked).
+- **Confirmation (`/quote?ref=…`)**: heading `Your quotation request has been received.` with
+  reference, summary, indicative estimate, next steps and links. Uses the cached submission
+  payload, or the public non-PII lookup endpoint after a refresh/direct visit.
+- **Admin (`/admin`)**: cookie-protected dashboard with no default credentials; search by
+  reference/customer/company, status filter, request detail (specs, estimate breakdown, attachments,
+  history, notification delivery status), status updates with notes and a pricing editor that saves
+  new versions, activates earlier versions and keeps historical request snapshots untouched.
+  Bootstrap the first admin via `ADMIN_BOOTSTRAP_EMAIL/PASSWORD` or `scripts/create-admin.mjs`.
+
+Full details, environment variables, database tables, provisional assumptions and test coverage are
+in [`docs/PROJECT_BUILDER.md`](docs/PROJECT_BUILDER.md).
+
 ## Content and data rules
 
 - **Contact details** (verified against renocon.biz): `info@renocon.biz`, `+254 20 2667770`,
@@ -228,15 +304,27 @@ PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node scripts/qa/interactions-qa.
 PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node scripts/qa/about-qa.mjs
 ```
 
+Project Builder automated tests: `npm run test:builder` (26 `node:test` cases covering pricing
+rules and the full API). Builder browser QA was run against the Express-served production build at
+1440 / 1024 / 834 / 393 / 375 widths; screenshots are in `screenshots/builder/` (gitignored) and
+the flow is summarised in [`docs/PROJECT_BUILDER.md`](docs/PROJECT_BUILDER.md).
+
 ## Known limitations / next phase
 
-- The concept has two pages: the homepage (`/`) and the About page (`/about`). Services, Projects
-  and Contact are still sections rather than separate pages, so links to them resolve to
-  homepage anchors (`/#services`, `/#projects`) or the shared footer (`#contact`). The enquiry CTA
-  uses `mailto:`; there is no working form endpoint.
+- The marketing concept has five routes: `/`, `/about`, `/builder`, `/admin` and `/quote`. The
+  homepage Services, Projects and Contact items are still sections rather than separate pages, so
+  links to them resolve to homepage anchors (`/#services`, `/#projects`) or the shared footer
+  (`#contact`). The contact CTA still uses `mailto:`; the working multi-step form is the Project
+  Builder at `/builder`.
+- The Project Builder rates are **UNAPPROVED provisional assumptions** and must be reviewed and
+  confirmed by Renocon (or replaced in the admin pricing editor) before public use. See the
+  provisional assumptions list in `docs/PROJECT_BUILDER.md`.
+- The builder backend requires a Node host with persistent storage (`data/renocon.sqlite` and
+  `data/uploads/`), HTTPS in production and SMTP credentials for real email delivery. The static
+  GitHub Pages deployment cannot run it; without SMTP, email attempts are recorded as
+  `not_configured`.
 - Project category names reflect the services/assets that could actually be verified; categories
   such as Hotels, Healthcare or Residential are not shown because no authentic imagery supports them.
 - Doors is omitted from the services list for the same reason (no authentic Doors photograph).
-- No real form is included; wiring a working enquiry destination would require a verified endpoint.
 - QA was performed in Chromium (Playwright). Safari and Firefox were not available in this
   environment, and no Lighthouse/axe audit was run.

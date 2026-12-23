@@ -5,6 +5,7 @@ import {
   whatsappDisplay,
   whatsappHref,
 } from '../../data/contact'
+import { BUILDER_PATH } from '../../data/content'
 
 // Contact page — Section 01: introduction.
 // Split editorial hero: warm-paper copy and verified direct contact links on
@@ -34,12 +35,20 @@ export default function ContactIntro() {
             take it from there.
           </p>
 
-          <a className="cta-link contact-intro__jump" href="#enquiry-form">
-            Start an enquiry
-            <span className="cta-link__arrow" aria-hidden="true">
-              <ArrowIcon direction="down" />
-            </span>
-          </a>
+          <div className="contact-intro__actions">
+            <a className="cta-link contact-intro__jump" href="#enquiry-form">
+              Start an enquiry
+              <span className="cta-link__arrow" aria-hidden="true">
+                <ArrowIcon direction="down" />
+              </span>
+            </a>
+            <a className="cta-link contact-intro__builder" href={BUILDER_PATH}>
+              Build your project &amp; estimate
+              <span className="cta-link__arrow" aria-hidden="true">
+                <ArrowIcon />
+              </span>
+            </a>
+          </div>
 
           <ul className="contact-intro__contacts" aria-label="Direct contact details">
             <li className="contact-intro__contact">

@@ -4,3 +4,6 @@ dist
 *.local
 .DS_Store
 screenshots
+# Project Builder runtime data: SQLite database + private uploads
+data/
+.env

@@ -46,7 +46,7 @@ function htmlBaseToken(base) {
 // GitHub Pages has no SPA rewrite. Give each client-side route its own
 // directory index (served with a 200 by Pages) plus a 404 fallback.
 function githubPagesRoutes(outDir) {
-  const routes = ['about', 'projects', 'services', 'contact']
+  const routes = ['about', 'projects', 'services', 'contact', 'builder', 'quote', 'admin']
   return {
     name: 'github-pages-routes',
     apply: 'build',
@@ -75,7 +75,18 @@ export default defineConfig(({ mode }) => {
       ...(isPages ? [githubPagesRoutes(outDir)] : []),
     ],
     base,
-    server: { port: 5173, strictPort: true },
+    server: {
+      port: 5173,
+      strictPort: true,
+      proxy: {
+        // Project Builder API, uploads and admin dashboard run in the Express
+        // backend (npm run server). Same-origin in production.
+        '/api': {
+          target: process.env.VITE_API_PROXY || 'http://localhost:8787',
+          changeOrigin: false,
+        },
+      },
+    },
     preview: { port: 4173, strictPort: true },
   }
 })

@@ -8,6 +8,10 @@ export const ABOUT_PATH = `${BASE}about`
 export const SERVICES_PATH = `${BASE}services`
 export const PROJECTS_PATH = `${BASE}projects`
 export const CONTACT_PATH = `${BASE}contact`
+export const BUILDER_PATH = `${BASE}builder`
+export const ADMIN_PATH = `${BASE}admin`
+export const QUOTE_PATH = `${BASE}quote`
+export const quoteRefPath = (reference) => `${QUOTE_PATH}?ref=${encodeURIComponent(reference)}`
 
 // Navigation is shared by the homepage, About, Services, Projects and Contact
 // pages. `id` names the destination; `navigationFor(page)` resolves the correct
@@ -17,6 +21,7 @@ export const navigation = [
   { id: 'services', label: 'Services' },
   { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
+  { id: 'builder', label: 'Project Builder' },
 ]
 
 // About (`/about`), Services (`/services`), Projects (`/projects`) and Contact
@@ -27,6 +32,7 @@ export function navigationFor(page = 'home') {
     if (id === 'about') return { id, label, href: ABOUT_PATH }
     if (id === 'services') return { id, label, href: SERVICES_PATH }
     if (id === 'projects') return { id, label, href: PROJECTS_PATH }
+    if (id === 'builder') return { id, label, href: BUILDER_PATH }
     return { id, label, href: CONTACT_PATH }
   })
 }
