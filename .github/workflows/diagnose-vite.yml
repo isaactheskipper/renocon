@@ -94,7 +94,7 @@ jobs:
         id: test-a
         run: |
           echo "=== TEST A START: $(date -Is) ==="
-          echo "Command: npx vite build --mode pages --config /tmp/vite.config.minimal.mjs"
+          echo "Command: npx vite build --mode pages --config vite.config.minimal.mjs"
           printf '%s\n' \
             "import { defineConfig } from 'vite'" \
             "import react from '@vitejs/plugin-react'" \
@@ -105,10 +105,10 @@ jobs:
             "  base: '/renocon/'," \
             "  build: { outDir: resolve(ROOT, 'dist-minimal') }," \
             "})" \
-            > /tmp/vite.config.minimal.mjs
+            > vite.config.minimal.mjs
           rm -rf dist-minimal
           set +e
-          npx vite build --mode pages --config /tmp/vite.config.minimal.mjs > /tmp/test-a.log 2>&1
+          npx vite build --mode pages --config vite.config.minimal.mjs > /tmp/test-a.log 2>&1
           TEST_A_EXIT=$?
           echo "=== TEST A FINISH: $(date -Is) ==="
           echo "Exit code: $TEST_A_EXIT"
