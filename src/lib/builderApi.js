@@ -56,8 +56,54 @@ export async function apiRequest(path, { method = 'GET', body, headers = {}, sig
   return payload
 }
 
-export function fetchBuilderConfig() {
-  return apiRequest('/builder/config')
+export async function fetchBuilderConfig({ supabaseUrl, supabaseAnonKey } = {}) {
+  const url = supabaseUrl || import.meta.env?.VITE_SUPABASE_URL
+  const key = supabaseAnonKey || import.meta.env?.VITE_SUPABASE_ANON_KEY
+
+  if (!url || !key) {
+    throw new ApiError(
+      'Pricing service is not configured. Missing Supabase environment variables.',
+      { status: 0 },
+    )
+  }
+
+  try {
+    const response = await fetch(`${url}/functions/v1/pricing-config`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: key,
+      },
+    })
+
+    const contentType = response.headers.get('content-type') || ''
+    let payload = null
+    if (contentType.includes('application/json')) {
+      try {
+        payload = await response.json()
+      } catch {
+        payload = null
+      }
+    }
+
+    if (!response.ok) {
+      throw new ApiError(
+        payload?.error || `Request failed (${response.status}). Please try again.`,
+        {
+          status: response.status,
+          fieldErrors: payload?.fieldErrors || null,
+          details: payload?.details || null,
+        },
+      )
+    }
+    return payload
+  } catch (error) {
+    if (error instanceof ApiError) throw error
+    throw new ApiError(
+      'We could not reach the Renocon server. Please check your connection and try again.',
+      { status: 0 },
+    )
+  }
 }
 
 export function fetchPricingConfig() {
