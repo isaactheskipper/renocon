@@ -98,7 +98,8 @@ jobs:
           printf '%s\n' \
             "import { defineConfig } from 'vite'" \
             "import react from '@vitejs/plugin-react'" \
-            "import { resolve, fileURLToPath } from 'node:path'" \
+            "import { resolve } from 'node:path'" \
+            "import { fileURLToPath } from 'node:url'" \
             "const ROOT = fileURLToPath(new URL('.', import.meta.url))" \
             "export default defineConfig({" \
             "  plugins: [react()]," \
