@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
@@ -6,6 +6,11 @@ import react from '@vitejs/plugin-react'
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url))
 const PAGES_BASE = '/renocon/'
+
+// Captured during `transformIndexHtml` so the route directory indexes can be
+// written from memory (closeBundle) instead of reading `dist/index.html` off
+// disk, which is unreliable on some CI runners.
+let pagesIndexHtml = ''
 
 // `/about/`, `/services/`, `/projects/` and `/contact/` (trailing slashes)
 // would resolve the portable `./` asset URLs under `/about/assets/…` etc.
@@ -38,7 +43,8 @@ function htmlBaseToken(base) {
   return {
     name: 'html-base-token',
     transformIndexHtml(html) {
-      return html.replaceAll('__APP_BASE__', base)
+      pagesIndexHtml = html.replaceAll('__APP_BASE__', base)
+      return pagesIndexHtml
     },
   }
 }
@@ -51,12 +57,15 @@ function githubPagesRoutes(outDir) {
     name: 'github-pages-routes',
     apply: 'build',
     closeBundle() {
-      const index = resolve(outDir, 'index.html')
+      if (!pagesIndexHtml) {
+        this.error('github-pages-routes: index.html was not captured during the build')
+        return
+      }
       for (const route of routes) {
         mkdirSync(resolve(outDir, route), { recursive: true })
-        copyFileSync(index, resolve(outDir, route, 'index.html'))
+        writeFileSync(resolve(outDir, route, 'index.html'), pagesIndexHtml)
       }
-      copyFileSync(index, resolve(outDir, '404.html'))
+      writeFileSync(resolve(outDir, '404.html'), pagesIndexHtml)
     },
   }
 }
