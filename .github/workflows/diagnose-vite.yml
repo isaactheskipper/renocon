@@ -1,67 +1,79 @@
 name: Diagnose Vite 8 Build Failure
 
 # TEMPORARY DIAGNOSTIC WORKFLOW - DO NOT MERGE TO PRODUCTION
-# Push this to GitHub Actions to capture detailed CI environment info.
-# Created for investigating the vite 8 / rolldown build failure on ubuntu-latest.
+# Investigates the vite 8 / rolldown build failure on ubuntu-latest GitHub Actions runners.
+# Does not modify production application code, Vite config, or dependencies.
 
 on:
   workflow_dispatch:
-    inputs:
-      node_version:
-        description: 'Node.js version to test'
-        required: true
-        default: '20'
-        type: choice
-        options:
-          - '20'
-          - '22'
-          - '24'
 
 concurrency:
-  group: "diagnose-${{ github.run_id }}"
+  group: "diagnose-${{ github.run_id }}-${{ matrix.node-version }}"
   cancel-in-progress: false
 
 jobs:
   diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        node-version: [20, 22, 24]
+        fail-fast: false
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Initialize test results
+        run: |
+          echo "test_results_start=$(date -Is)" > /tmp/test-results.txt
+          echo "node_version=${{ matrix.node-version }}" >> /tmp/test-results.txt
+
       - name: Print environment info
         run: |
-          echo "=== Node version ===" && node --version
-          echo "=== npm version ===" && npm --version
-          echo "=== Platform ===" && uname -a
-          echo "=== CPU ===" && nproc
-          echo "=== Memory ===" && free -h
-          echo "=== ldd version ===" && ldd --version 2>&1 | head -1
-          echo "=== Is musl? ===" && ldd --version 2>&1 | grep -i musl || echo "glibc (not musl)"
-          echo "=== GitHub runner ===" && echo "RUNNER_OS=${RUNNER_OS}" && echo "RUNNER_ARCH=${RUNNER_ARCH}"
+          echo "=== ENVIRONMENT INFO ==="
+          echo "Start: $(date -Is)"
+          echo "Node (pre-setup): $(node --version)"
+          echo "npm (pre-setup): $(npm --version)"
+          echo "Platform: $(uname -a)"
+          echo "CPU: $(nproc)"
+          echo "Memory: $(free -h)"
+          echo "ldd: $(ldd --version 2>&1 | head -1)"
+          echo "musl check: $(ldd --version 2>&1 | grep -i musl || echo 'glibc (not musl)')"
+          echo "Runner OS: ${RUNNER_OS}"
+          echo "Runner Arch: ${RUNNER_ARCH}"
+          echo "Matrix node-version: ${{ matrix.node-version }}"
+          echo "=== ENVIRONMENT INFO END ==="
 
-      - name: Setup Node ${{ inputs.node_version }}
+      - name: Setup Node ${{ matrix.node-version }}
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ inputs.node_version }}
+          node-version: ${{ matrix.node-version }}
           cache: 'npm'
 
       - name: Print post-setup versions
         run: |
-          echo "=== Node version ===" && node --version
-          echo "=== npm version ===" && npm --version
+          echo "=== POST-SETUP VERSIONS ==="
+          echo "Node: $(node --version)"
+          echo "npm: $(npm --version)"
+          echo "=== POST-SETUP VERSIONS END ==="
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          echo "=== INSTALL START: $(date -Is) ==="
+          npm ci
+          echo "=== INSTALL END: $(date -Is) ==="
 
       - name: Verify native Rolldown binding
         run: |
-          echo "=== Binding packages installed ===" && ls node_modules/@rolldown/ 2>/dev/null || echo "no @rolldown dir"
-          echo "=== Testing binding load ===" && node -e "
+          echo "=== BINDING VERIFICATION ==="
+          echo "Start: $(date -Is)"
+          echo "Binding packages installed:"
+          ls node_modules/@rolldown/ 2>/dev/null || echo "no @rolldown dir"
+          node -e "
             try {
               const b = require('@rolldown/binding-linux-x64-gnu');
               console.log('binding-linux-x64-gnu: LOADED OK');
-              console.log('  BindingBundler:', typeof b.BindingBundler);
             } catch(e) {
               console.log('binding-linux-x64-gnu: FAILED -', e.message);
             }
@@ -71,31 +83,128 @@ jobs:
             } catch(e) {
               console.log('binding-linux-x64-musl: FAILED -', e.message);
             }
-            const pkg = require('./node_modules/rolldown/package.json');
-            console.log('rolldown version:', pkg.version);
-            console.log('vite version:', require('./node_modules/vite/package.json').version);
+            const r = require('./node_modules/rolldown/package.json');
+            const v = require('./node_modules/vite/package.json');
+            console.log('rolldown version:', r.version);
+            console.log('vite version:', v.version);
           "
+          echo "=== BINDING VERIFICATION END: $(date -Is) ==="
 
-      - name: Minimal Vite build (no custom plugins)
+      - name: Test A - Minimal Vite build (no custom plugins)
+        id: test-a
         run: |
-          printf 'import { defineConfig } from "vite"\nimport react from "@vitejs/plugin-react"\nimport { resolve, fileURLToPath } from "node:path"\nconst ROOT = fileURLToPath(new URL(".", import.meta.url))\nexport default defineConfig({\n  plugins: [react()],\n  base: "/renocon/",\n  build: { outDir: resolve(ROOT, "dist-minimal") },\n})\n' > /tmp/vite.config.minimal.mjs
+          echo "=== TEST A START: $(date -Is) ==="
+          echo "Command: npx vite build --mode pages --config /tmp/vite.config.minimal.mjs"
+          printf '%s\n' \
+            "import { defineConfig } from 'vite'" \
+            "import react from '@vitejs/plugin-react'" \
+            "import { resolve, fileURLToPath } from 'node:path'" \
+            "const ROOT = fileURLToPath(new URL('.', import.meta.url))" \
+            "export default defineConfig({" \
+            "  plugins: [react()]," \
+            "  base: '/renocon/'," \
+            "  build: { outDir: resolve(ROOT, 'dist-minimal') }," \
+            "})" \
+            > /tmp/vite.config.minimal.mjs
           rm -rf dist-minimal
-          npx vite build --mode pages --config /tmp/vite.config.minimal.mjs 2>&1
-          echo "=== Minimal build exit: $? ==="
-          ls dist-minimal/index.html 2>&1 || echo "dist-minimal/index.html MISSING"
+          set +e
+          npx vite build --mode pages --config /tmp/vite.config.minimal.mjs > /tmp/test-a.log 2>&1
+          TEST_A_EXIT=$?
+          echo "=== TEST A FINISH: $(date -Is) ==="
+          echo "Exit code: $TEST_A_EXIT"
+          echo "test_a_exit=$TEST_A_EXIT" >> /tmp/test-results.txt
+          echo "=== TEST A OUTPUT ==="
+          cat /tmp/test-a.log
+          echo "=== TEST A dist/index.html ==="
+          ls dist-minimal/index.html 2>&1 || echo "MISSING"
+          echo "=== TEST A modules transformed ==="
+          grep -i "modules transformed" /tmp/test-a.log || echo "not found"
 
-      - name: Application build with debug logging
+      - name: Test B - App without Pages plugin
+        id: test-b
         run: |
+          echo "=== TEST B START: $(date -Is) ==="
+          echo "Command: npx vite build --mode pages --config vite.config.app-no-pages.mjs"
+          printf '%s\n' \
+            "import { defineConfig } from 'vite'" \
+            "import userConfig from './vite.config.js'" \
+            "" \
+            "export default defineConfig(({ mode }) => {" \
+            "  const baseConfig = typeof userConfig === 'function' ? userConfig({ mode }) : userConfig" \
+            "  const filteredPlugins = (baseConfig.plugins || []).filter(" \
+            "    p => p && p.name !== 'github-pages-routes'" \
+            "  )" \
+            "  return {" \
+            "    ...baseConfig," \
+            "    plugins: filteredPlugins," \
+            "  }" \
+            "})" \
+            > vite.config.app-no-pages.mjs
           rm -rf dist
-          DEBUG=vite:* npm run build:pages 2>&1 | tee /tmp/build-debug.log
-          echo "=== App build exit: ${PIPESTATUS[0]} ==="
-          ls dist/index.html 2>&1 || echo "dist/index.html MISSING"
+          set +e
+          npx vite build --mode pages --config vite.config.app-no-pages.mjs > /tmp/test-b.log 2>&1
+          TEST_B_EXIT=$?
+          echo "=== TEST B FINISH: $(date -Is) ==="
+          echo "Exit code: $TEST_B_EXIT"
+          echo "test_b_exit=$TEST_B_EXIT" >> /tmp/test-results.txt
+          echo "=== TEST B OUTPUT ==="
+          cat /tmp/test-b.log
+          echo "=== TEST B dist/index.html ==="
+          ls dist/index.html 2>&1 || echo "MISSING"
+          echo "=== TEST B modules transformed ==="
+          grep -i "modules transformed" /tmp/test-b.log || echo "not found"
+
+      - name: Test C - Full build:pages
+        id: test-c
+        run: |
+          echo "=== TEST C START: $(date -Is) ==="
+          echo "Command: npm run build:pages"
+          rm -rf dist
+          set +e
+          npm run build:pages > /tmp/test-c.log 2>&1
+          TEST_C_EXIT=$?
+          echo "=== TEST C FINISH: $(date -Is) ==="
+          echo "Exit code: $TEST_C_EXIT"
+          echo "test_c_exit=$TEST_C_EXIT" >> /tmp/test-results.txt
+          echo "=== TEST C OUTPUT ==="
+          cat /tmp/test-c.log
+          echo "=== TEST C dist/index.html ==="
+          ls dist/index.html 2>&1 || echo "MISSING"
+          echo "=== TEST C modules transformed ==="
+          grep -i "modules transformed" /tmp/test-c.log || echo "not found"
+
+      - name: Determine overall status
+        if: always()
+        run: |
+          echo "=== OVERALL STATUS ==="
+          cat /tmp/test-results.txt 2>/dev/null || echo "no results file"
+          FAILED=0
+          while IFS='=' read -r key val; do
+            case "$key" in
+              *_exit)
+                if [ "$val" != "0" ]; then
+                  echo "FAILED: $key=$val"
+                  FAILED=1
+                fi
+                ;;
+            esac
+          done < /tmp/test-results.txt 2>/dev/null || true
+          if [ "$FAILED" -eq 1 ]; then
+            echo "OVERALL: SOME TESTS FAILED"
+            exit 1
+          else
+            echo "OVERALL: ALL TESTS PASSED"
+          fi
 
       - name: Upload diagnostic logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: diagnose-logs-node-${{ inputs.node_version }}
+          name: diagnose-logs-node-${{ matrix.node-version }}
           path: |
-            /tmp/build-debug.log
+            /tmp/test-a.log
+            /tmp/test-b.log
+            /tmp/test-c.log
+            /tmp/test-results.txt
+            dist-minimal/
             dist/
