@@ -6,9 +6,10 @@ furniture and architectural fit-outs.
 > **Status:** private concept, not an official website. Not affiliated with or authorised by
 > Renocon Ltd. The static marketing pages are hosted only as a `noindex, nofollow` preview on
 > GitHub Pages. The contact CTA opens the visitor's email client addressed to `info@renocon.biz`.
-> The Project Builder (`/builder`) is a new local Node/Express application with a SQLite database,
-> private file uploads and a protected admin dashboard; its pricing configuration is **UNAPPROVED
-> provisional** and the backend is not deployed to GitHub Pages.
+> The Project Builder (`/builder`) uses a deployed Supabase backend for customer quotations,
+> private uploads, pricing configuration and email notifications when its build-time feature flag
+> is enabled. The protected admin dashboard still uses the legacy Node/SQLite backend and is not
+> hosted on GitHub Pages. Pricing remains **UNAPPROVED provisional**.
 
 The site is implemented as:
 
@@ -34,8 +35,11 @@ artwork and self-hosted open-source fonts.
 - Vanilla `IntersectionObserver` scroll reveals and CSS transitions (no animation libraries)
 - Runtime dependencies: `react`, `react-dom` (static site) plus `express`, `multer`, `nodemailer`
   (Project Builder backend)
-- Persistence: Node 22 built-in `node:sqlite` (`data/renocon.sqlite`) and private uploads in
-  `data/uploads/` — no external database service
+- Legacy admin persistence: Node 22 built-in `node:sqlite` (`data/renocon.sqlite`)
+- Customer quotation persistence: Supabase PostgreSQL and private Storage, accessed through
+  deployed Edge Functions (`quotes`, `uploads`, `pricing-config`, `email-worker`)
+- Email notifications: Supabase outbox and manually triggered `email-worker`; automated scheduling
+  is not configured yet
 - Dev dependencies: `vite`, `@vitejs/plugin-react`
 
 ## Run locally
@@ -55,6 +59,14 @@ node scripts/create-admin.mjs <email> <password> [name]
 See [`docs/PROJECT_BUILDER.md`](docs/PROJECT_BUILDER.md) for environment variables, admin and
 email setup, pricing rules and provisional assumptions. Without SMTP configuration, requests are
 still stored and email attempts are truthfully recorded as `not_configured`.
+
+The Supabase quotation path is selected when the build-time flag
+`VITE_SUPABASE_QUOTES_ENABLED` is exactly `true`. The legacy Node `/api/builder/quotes` route
+remains the default when the flag is disabled. The Supabase migration and Edge Functions are
+deployed and email delivery has been tested. The admin dashboard still uses the legacy Node/SQLite
+API, so Supabase submissions are not visible there yet. Automated email-worker scheduling remains
+unconfigured. See [`docs/STAGE2B_SCHEDULED_EMAIL.md`](docs/STAGE2B_SCHEDULED_EMAIL.md) for
+scheduler setup, monitoring and secret rotation guidance.
 
 `vite.config.js` uses `base: './'`, so the built site also works from any static sub-path. The
 site is an SPA rendered entirely on the client, with a tiny path check in `src/App.jsx`:
@@ -133,7 +145,10 @@ src/
                                 about-closing, builder, admin
 docs/
   PROJECT_BUILDER.md            Project Builder architecture, pricing rules, env vars, admin/email
-                                setup, tests, provisional assumptions and known limitations
+                                setup, Stage 2B Supabase path, tests, provisional assumptions,
+                                known limitations
+  STAGE2B_SCHEDULED_EMAIL.md    Unexecuted pg_cron/pg_net/Vault schedule, preflight, monitoring,
+                                rotation and deployment commands for the private email worker
   IMAGE_PLAN.md                 selection rationale, provenance, optimisation pipeline
   CREDITS.md                    per-image credit table generated from the provenance manifests
   QA_REPORT.md                  homepage QA matrix, results, fixes and known limitations
@@ -237,10 +252,14 @@ Contact intro (`Build your project & estimate`) and the Footer Explore list all 
   privately in `data/uploads/` (`0700`/`0600`) outside the web root. Each pending upload is linked
   to its submission by id + secret token; progress, thumbnails, remove and replace are supported.
   Attachments are only downloadable through the authenticated admin endpoint.
-- **Submission**: `POST /api/builder/quotes` validates server-side, recalculates pricing, generates
-  a unique `REN-YYYY-00001` reference transactionally, stores an immutable pricing snapshot and
-  records internal and customer email attempts. Email is sent with `nodemailer` only when SMTP is
-  configured; otherwise the attempts are stored as `not_configured` (never faked).
+- **Submission**: `POST /api/builder/quotes` (the default route) validates server-side, recalculates
+  pricing, generates a unique `REN-YYYY-00001` reference transactionally, stores an immutable
+  pricing snapshot and records internal and customer email attempts. Email is sent with
+  `nodemailer` only when SMTP is configured; otherwise the attempts are stored as `not_configured`
+  (never faked). An opt-in Stage 2B Supabase `quotes` Edge Function mirrors the payload/response
+  contract with persistent idempotency keys, canonical fingerprints, server-side pricing,
+  attachment token-hash claims and transactional outbox rows; it is disabled by default
+  (`VITE_SUPABASE_QUOTES_ENABLED` must be exactly `true` to opt in).
 - **Confirmation (`/quote?ref=…`)**: heading `Your quotation request has been received.` with
   reference, summary, indicative estimate, next steps and links. Uses the cached submission
   payload, or the public non-PII lookup endpoint after a refresh/direct visit.
@@ -304,10 +323,13 @@ PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node scripts/qa/interactions-qa.
 PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node scripts/qa/about-qa.mjs
 ```
 
-Project Builder automated tests: `npm run test:builder` (26 `node:test` cases covering pricing
-rules and the full API). Builder browser QA was run against the Express-served production build at
-1440 / 1024 / 834 / 393 / 375 widths; screenshots are in `screenshots/builder/` (gitignored) and
-the flow is summarised in [`docs/PROJECT_BUILDER.md`](docs/PROJECT_BUILDER.md).
+Project Builder automated tests: `npm run test:builder` (pricing rules, full Express API,
+Stage 2B canonical/idempotency, pricing/email and static SQL/Edge security assertions). Builder
+browser QA was run against the Express-served production build at 1440 / 1024 / 834 / 393 / 375
+widths; screenshots are in `screenshots/builder/` (gitignored) and the flow is summarised in
+[`docs/PROJECT_BUILDER.md`](docs/PROJECT_BUILDER.md). Stage 2B live Supabase deployment, SMTP
+delivery and scheduler execution are **not** tested or verified; local Docker PostgreSQL runtime
+checks were run separately against an ephemeral schema approximation.
 
 ## Known limitations / next phase
 
@@ -317,12 +339,17 @@ the flow is summarised in [`docs/PROJECT_BUILDER.md`](docs/PROJECT_BUILDER.md).
   (`#contact`). The contact CTA still uses `mailto:`; the working multi-step form is the Project
   Builder at `/builder`.
 - The Project Builder rates are **UNAPPROVED provisional assumptions** and must be reviewed and
-  confirmed by Renocon (or replaced in the admin pricing editor) before public use. See the
-  provisional assumptions list in `docs/PROJECT_BUILDER.md`.
-- The builder backend requires a Node host with persistent storage (`data/renocon.sqlite` and
-  `data/uploads/`), HTTPS in production and SMTP credentials for real email delivery. The static
-  GitHub Pages deployment cannot run it; without SMTP, email attempts are recorded as
-  `not_configured`.
+  confirmed by Renocon before being treated as final prices. See the provisional assumptions list
+  in `docs/PROJECT_BUILDER.md`.
+- Customer quotation submissions and public confirmations can use the deployed Supabase Edge
+  Functions when `VITE_SUPABASE_QUOTES_ENABLED=true` is set at build time. Quotation records and
+  email notifications are stored in Supabase; the deployed email worker sends notifications using
+  the configured SMTP credentials.
+- The admin dashboard still uses the legacy Node/SQLite API. Supabase-submitted quotations are
+  therefore not yet visible in that dashboard. Do not use the legacy admin dashboard to manage
+  Supabase submissions until its read/write path has been migrated and verified.
+- The Supabase email worker can be triggered manually. Automated scheduled execution has not yet
+  been configured.
 - Project category names reflect the services/assets that could actually be verified; categories
   such as Hotels, Healthcare or Residential are not shown because no authentic imagery supports them.
 - Doors is omitted from the services list for the same reason (no authentic Doors photograph).

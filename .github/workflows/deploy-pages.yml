@@ -38,6 +38,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_QUOTES_ENABLED: ${{ vars.VITE_SUPABASE_QUOTES_ENABLED }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

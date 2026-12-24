@@ -6,3 +6,10 @@ verify_jwt = false
 
 [functions.cleanup-uploads]
 verify_jwt = false
+
+
+[functions.quotes]
+verify_jwt = false
+
+[functions.email-worker]
+verify_jwt = false
