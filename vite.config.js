@@ -70,8 +70,9 @@ function githubPagesRoutes(outDir) {
   }
 }
 
-// Private local redesign concept — base './' keeps local builds portable.
-// `--mode pages` switches to the absolute '/renocon/' base used on GitHub Pages.
+// Renocon website and administration dashboard. Base './' keeps local builds
+// portable; `--mode pages` switches to the absolute '/renocon/' base used on
+// GitHub Pages.
 export default defineConfig(({ mode }) => {
   const isPages = mode === 'pages'
   const base = isPages ? PAGES_BASE : './'

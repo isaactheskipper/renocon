@@ -13,3 +13,6 @@ verify_jwt = false
 
 [functions.email-worker]
 verify_jwt = false
+
+[functions.admin]
+verify_jwt = false
