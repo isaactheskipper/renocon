@@ -6,19 +6,19 @@
    ========================================================================== */
 
 .admin {
-  --adm-bg: #080706;
-  --adm-bg-soft: #0c0b09;
-  --adm-sidebar: #0a0908;
-  --adm-surface: #11100d;
-  --adm-surface-2: #171512;
-  --adm-surface-3: #1e1b17;
-  --adm-well: #0d0c0a;
-  --adm-line: rgba(244, 235, 222, 0.08);
-  --adm-line-soft: rgba(244, 235, 222, 0.055);
-  --adm-line-strong: rgba(244, 235, 222, 0.15);
+  --adm-bg: #050506;
+  --adm-bg-soft: #08080a;
+  --adm-sidebar: #060607;
+  --adm-surface: #0c0b0e;
+  --adm-surface-2: #111014;
+  --adm-surface-3: #18161b;
+  --adm-well: #08080a;
+  --adm-line: rgba(244, 239, 231, 0.065);
+  --adm-line-soft: rgba(244, 239, 231, 0.045);
+  --adm-line-strong: rgba(244, 239, 231, 0.12);
   --adm-text: #f4efe7;
-  --adm-text-soft: rgba(244, 239, 231, 0.68);
-  --adm-text-dim: rgba(244, 239, 231, 0.54);
+  --adm-text-soft: rgba(244, 239, 231, 0.7);
+  --adm-text-dim: rgba(244, 239, 231, 0.56);
   --adm-accent: #e3322c;
   --adm-accent-rgb: 227, 50, 44;
   --adm-accent-bright: #ff938b;
@@ -26,6 +26,18 @@
   --adm-accent-pale-rgb: 255, 214, 210;
   --adm-accent-light: #ff625a;
   --adm-accent-deep: #9e1c18;
+  --adm-crimson: #4a0a10;
+  --adm-crimson-rgb: 74, 10, 16;
+  --adm-scarlet: #c92722;
+  --adm-scarlet-rgb: 201, 39, 34;
+  --adm-coral: #ff9676;
+  --adm-coral-rgb: 255, 150, 118;
+  --adm-bloom-red: #e3322c;
+  --adm-bloom-red-rgb: 227, 50, 44;
+  --adm-bloom-light: #ff625a;
+  --adm-bloom-light-rgb: 255, 98, 90;
+  --adm-bloom-pink: #fff2f0;
+  --adm-bloom-pink-rgb: 255, 242, 240;
   --adm-amber: #e6b15f;
   --adm-green: #86c39a;
   --adm-red: #e06a60;
@@ -33,11 +45,16 @@
   --adm-radius-md: 16px;
   --adm-radius-sm: 12px;
   --adm-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --adm-glow: radial-gradient(60% 100% at 50% 100%, rgba(var(--adm-accent-rgb), 0.42) 0%, rgba(var(--adm-accent-rgb), 0.15) 42%, rgba(var(--adm-accent-rgb), 0) 78%);
-  --adm-card-wash: radial-gradient(115% 95% at 86% -8%, rgba(var(--adm-accent-rgb), 0.085) 0%, rgba(var(--adm-accent-rgb), 0.025) 42%, rgba(var(--adm-accent-rgb), 0) 68%);
-  --adm-card-ambient: radial-gradient(closest-side, rgba(var(--adm-accent-rgb), 0.14) 0%, rgba(var(--adm-accent-rgb), 0.05) 48%, rgba(var(--adm-accent-rgb), 0) 74%);
-  --adm-card-bg: linear-gradient(180deg, #15130f 0%, #100e0c 58%, #150e0d 100%);
-  --adm-panel-bg: linear-gradient(180deg, #13110e 0%, #0e0d0b 100%);
+  --adm-surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0) 18%);
+  --adm-corner-light: radial-gradient(88% 74% at 100% 0%, rgba(255, 147, 139, 0.045) 0%, rgba(227, 50, 44, 0.016) 32%, rgba(227, 50, 44, 0) 64%);
+  --adm-ambient-light: radial-gradient(closest-side, rgba(255, 98, 90, 0.11) 0%, rgba(227, 50, 44, 0.035) 44%, rgba(201, 39, 34, 0) 74%);
+  --adm-card-wash: var(--adm-surface-sheen), var(--adm-corner-light);
+  --adm-card-bg: linear-gradient(180deg, #0d0c0f 0%, #0a0a0c 44%, #070708 100%);
+  --adm-panel-bg: linear-gradient(180deg, #0a0a0c 0%, #08080a 44%, #060607 100%);
+  --adm-bar-gradient: linear-gradient(180deg, #ff9a7d 0%, #ff6654 12%, #e3322c 54%, #791317 100%);
+  --adm-bar-shadow: inset 0 1px 0 rgba(255, 220, 206, 0.22), 0 4px 12px rgba(var(--adm-accent-rgb), 0.15);
+  --adm-fill-gradient: linear-gradient(90deg, #7c1519 0%, #e3322c 58%, #ff8b70 100%);
+  --adm-fill-glow: 0 0 12px rgba(var(--adm-accent-rgb), 0.2);
 
   min-height: 100vh;
   background: var(--adm-bg);
@@ -101,9 +118,9 @@
 .adm-app {
   min-height: 100vh;
   background:
-    radial-gradient(1100px 560px at 14% -8%, rgba(var(--adm-accent-rgb), 0.09), transparent 62%),
-    radial-gradient(900px 480px at 102% 0%, rgba(var(--adm-accent-rgb), 0.05), transparent 58%),
-    var(--adm-bg);
+    radial-gradient(1050px 680px at 12% -12%, rgba(var(--adm-crimson-rgb), 0.3), transparent 64%),
+    radial-gradient(880px 560px at 104% 0%, rgba(var(--adm-accent-rgb), 0.045), transparent 62%),
+    linear-gradient(180deg, #060607 0%, #050506 56%, #070608 100%);
 }
 
 .adm-app--login {
@@ -259,14 +276,14 @@
 }
 
 .adm-btn--ghost {
-  background: #14120f;
+  background: #0d0d10;
   border-color: var(--adm-line-strong);
   color: var(--adm-text-soft);
 }
 
 .adm-btn--ghost:hover:not(:disabled) {
-  background: #1a1714;
-  border-color: rgba(var(--adm-accent-rgb), 0.42);
+  background: #151418;
+  border-color: rgba(var(--adm-accent-rgb), 0.36);
   color: var(--adm-text);
 }
 
@@ -692,9 +709,9 @@
   min-height: 100vh;
   padding: 28px;
   background:
-    radial-gradient(900px 620px at 10% 4%, rgba(var(--adm-accent-rgb), 0.16), transparent 60%),
-    radial-gradient(760px 520px at 94% 96%, rgba(var(--adm-accent-rgb), 0.09), transparent 60%),
-    #080706;
+    radial-gradient(820px 560px at 8% 2%, rgba(var(--adm-crimson-rgb), 0.42), transparent 64%),
+    radial-gradient(700px 480px at 96% 100%, rgba(var(--adm-accent-rgb), 0.07), transparent 66%),
+    var(--adm-bg);
 }
 
 .adm-login__shell {
@@ -705,8 +722,8 @@
   border: 1px solid var(--adm-line-strong);
   border-radius: 28px;
   overflow: hidden;
-  background: #0e0d0b;
-  box-shadow: 0 44px 120px rgba(0, 0, 0, 0.6);
+  background: #08080a;
+  box-shadow: 0 44px 110px rgba(0, 0, 0, 0.62), 0 26px 70px -48px rgba(var(--adm-accent-rgb), 0.35);
   animation: adm-pop 0.6s var(--adm-ease) both;
 }
 
@@ -719,8 +736,9 @@
   padding: 36px;
   overflow: hidden;
   background:
-    radial-gradient(120% 80% at 0% 100%, rgba(var(--adm-accent-rgb), 0.34), transparent 62%),
-    linear-gradient(158deg, #1a1510 0%, #100d0a 62%, #0b0908 100%);
+    radial-gradient(115% 82% at 0% 106%, rgba(var(--adm-coral-rgb), 0.28) 0%, rgba(var(--adm-accent-rgb), 0.24) 20%, rgba(var(--adm-crimson-rgb), 0.16) 44%, transparent 70%),
+    radial-gradient(70% 76% at 82% 108%, rgba(var(--adm-accent-rgb), 0.22), rgba(var(--adm-crimson-rgb), 0.14) 40%, transparent 70%),
+    linear-gradient(158deg, #111014 0%, #0a0a0c 56%, #060607 100%);
   border-right: 1px solid var(--adm-line);
 }
 
@@ -780,8 +798,8 @@
   flex: 1;
   height: var(--h, 50%);
   border-radius: 5px 5px 2px 2px;
-  background: linear-gradient(180deg, var(--adm-accent-light) 0%, var(--adm-accent) 48%, var(--adm-accent-deep) 100%);
-  opacity: 0.9;
+  background: var(--adm-bar-gradient);
+  opacity: 0.92;
   transform-origin: bottom;
   animation: adm-bar-rise 0.9s var(--adm-ease) both;
   animation-delay: calc(var(--h, 0) * 4ms);
@@ -822,7 +840,7 @@
   display: flex;
   align-items: center;
   padding: clamp(28px, 4.4vw, 52px);
-  background: linear-gradient(180deg, #12100e 0%, #0d0c0a 100%);
+  background: var(--adm-surface-sheen), linear-gradient(180deg, #0d0d10 0%, #070708 100%);
 }
 
 .adm-login__form {
@@ -917,24 +935,25 @@
 }
 
 .adm-input::placeholder {
-  color: rgba(244, 239, 231, 0.32);
+  color: rgba(244, 239, 231, 0.52);
+  opacity: 1;
 }
 
 .adm-input:hover:not(:disabled) {
-  border-color: rgba(244, 235, 222, 0.24);
+  border-color: rgba(244, 239, 231, 0.24);
 }
 
 .adm-input:focus {
   outline: none;
   border-color: rgba(var(--adm-accent-rgb), 0.72);
   box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.15);
-  background: #100f0c;
+  background: #0d0d10;
 }
 
 .adm-input:disabled {
   opacity: 0.72;
   color: var(--adm-text-soft);
-  background: #0b0a08;
+  background: #09090b;
   cursor: not-allowed;
 }
 
@@ -988,7 +1007,7 @@
 }
 
 .adm-select option {
-  background: #13110e;
+  background: #0d0c0f;
   color: var(--adm-text);
 }
 
@@ -1188,7 +1207,8 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   background:
-    radial-gradient(340px 260px at 0% 100%, rgba(var(--adm-accent-rgb), 0.1), transparent 70%),
+    radial-gradient(360px 300px at 0% 106%, rgba(var(--adm-crimson-rgb), 0.42), transparent 72%),
+    radial-gradient(240px 180px at 100% 0%, rgba(var(--adm-accent-rgb), 0.035), transparent 70%),
     var(--adm-sidebar);
   border-right: 1px solid var(--adm-line);
   scrollbar-width: thin;
@@ -1266,7 +1286,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(244, 239, 231, 0.32);
+  color: var(--adm-text-dim);
 }
 
 .adm-nav__list {
@@ -1408,7 +1428,7 @@
   gap: 14px;
   height: 72px;
   padding: 0 30px;
-  background: rgba(8, 7, 6, 0.82);
+  background: rgba(5, 5, 6, 0.84);
   border-bottom: 1px solid var(--adm-line);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -1428,13 +1448,13 @@
   padding: 0 10px 0 13px;
   border: 1px solid var(--adm-line);
   border-radius: 13px;
-  background: rgba(18, 16, 13, 0.85);
+  background: rgba(12, 12, 14, 0.84);
   transition: border-color 0.2s var(--adm-ease), box-shadow 0.2s var(--adm-ease), background 0.2s var(--adm-ease);
 }
 
 .adm-topsearch:focus-within {
   border-color: rgba(var(--adm-accent-rgb), 0.55);
-  background: #12100e;
+  background: #0d0d10;
   box-shadow: 0 0 0 3px rgba(var(--adm-accent-rgb), 0.12);
 }
 
@@ -1606,6 +1626,20 @@
 }
 
 .adm-kpi {
+  --adm-glow-height: 68%;
+  --adm-glow-max: 148px;
+  --adm-glow-opacity: 0.82;
+  --adm-corner-opacity: 0.22;
+  --adm-drift-duration: 32s;
+  --adm-drift-delay: 0s;
+  --adm-bloom-x: 46%;
+  --adm-bloom-y: 94%;
+  --adm-bloom-w: 46%;
+  --adm-bloom-h: 52%;
+  --adm-ember-x: 100%;
+  --adm-ember-y: 104%;
+  --adm-ember-w: 34%;
+  --adm-ember-h: 64%;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -1616,28 +1650,209 @@
   border: 1px solid var(--adm-line);
   border-radius: 20px;
   background: var(--adm-card-wash), var(--adm-card-bg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 30px rgba(0, 0, 0, 0.24);
   transition: transform 0.35s var(--adm-ease), border-color 0.35s var(--adm-ease), box-shadow 0.35s var(--adm-ease);
 }
 
-/* Shared card atmosphere: a slow, low-opacity brand wash that drifts across
-   the surface (KPI cards, chart panels, service/recent panels and detail or
-   pricing cards) plus a soft bottom glow. Only transform and opacity animate. */
+/* KPI cards use a quieter horizon than the large panels: a compact warm edge
+   glow with a smaller, dimmer pale highlight so the dark card dominates. */
+.adm-kpi:nth-child(1) {
+  --adm-glow-height: 72%;
+  --adm-glow-max: 154px;
+  --adm-glow-opacity: 0.88;
+  --adm-corner-opacity: 0.26;
+  --adm-bloom-x: 34%;
+  --adm-bloom-w: 46%;
+  --adm-bloom-h: 54%;
+  --adm-ember-x: 100%;
+  --adm-ember-w: 40%;
+  --adm-ember-h: 68%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 34px rgba(0, 0, 0, 0.28), 0 16px 36px -28px rgba(var(--adm-bloom-red-rgb), 0.32);
+}
+
+.adm-kpi:nth-child(2) {
+  --adm-glow-height: 62%;
+  --adm-glow-max: 136px;
+  --adm-glow-opacity: 0.74;
+  --adm-corner-opacity: 0.18;
+  --adm-bloom-x: 62%;
+  --adm-bloom-w: 42%;
+  --adm-bloom-h: 46%;
+  --adm-ember-x: 0%;
+  --adm-ember-w: 32%;
+  --adm-ember-h: 58%;
+}
+
+.adm-kpi:nth-child(3) {
+  --adm-glow-height: 68%;
+  --adm-glow-max: 146px;
+  --adm-glow-opacity: 0.8;
+  --adm-corner-opacity: 0.22;
+  --adm-bloom-x: 44%;
+  --adm-bloom-w: 44%;
+  --adm-bloom-h: 50%;
+  --adm-ember-x: 100%;
+  --adm-ember-w: 36%;
+}
+
+.adm-kpi:nth-child(4) {
+  --adm-glow-height: 60%;
+  --adm-glow-max: 132px;
+  --adm-glow-opacity: 0.74;
+  --adm-corner-opacity: 0.18;
+  --adm-bloom-x: 58%;
+  --adm-bloom-w: 42%;
+  --adm-bloom-h: 46%;
+  --adm-ember-x: 2%;
+  --adm-ember-w: 32%;
+  --adm-ember-h: 58%;
+}
+
+.adm-kpi:nth-child(5) {
+  --adm-glow-height: 72%;
+  --adm-glow-max: 154px;
+  --adm-glow-opacity: 0.86;
+  --adm-corner-opacity: 0.24;
+  --adm-bloom-x: 68%;
+  --adm-bloom-w: 46%;
+  --adm-bloom-h: 52%;
+  --adm-ember-x: 0%;
+  --adm-ember-w: 40%;
+  --adm-ember-h: 68%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 34px rgba(0, 0, 0, 0.28), 0 16px 36px -28px rgba(var(--adm-bloom-red-rgb), 0.32);
+}
+
+.adm-panel {
+  --adm-glow-height: 38%;
+  --adm-glow-max: 180px;
+  --adm-glow-opacity: 0.88;
+  --adm-corner-opacity: 0.28;
+  --adm-drift-duration: 34s;
+  --adm-drift-delay: 0s;
+  --adm-bloom-x: 50%;
+  --adm-bloom-y: 90%;
+  --adm-bloom-w: 50%;
+  --adm-bloom-h: 40%;
+  --adm-ember-x: 98%;
+  --adm-ember-y: 102%;
+  --adm-ember-w: 40%;
+  --adm-ember-h: 52%;
+}
+
+.adm-trendpanel {
+  --adm-glow-height: 42%;
+  --adm-glow-max: 190px;
+  --adm-glow-opacity: 1;
+  --adm-corner-opacity: 0.42;
+  --adm-bloom-x: 43%;
+  --adm-bloom-y: 89%;
+  --adm-bloom-w: 52%;
+  --adm-bloom-h: 36%;
+  --adm-ember-x: 100%;
+  --adm-ember-w: 46%;
+  --adm-ember-h: 48%;
+}
+
+.adm-statuspanel {
+  --adm-glow-height: 40%;
+  --adm-glow-max: 184px;
+  --adm-glow-opacity: 0.92;
+  --adm-corner-opacity: 0.32;
+  --adm-bloom-x: 64%;
+  --adm-bloom-w: 50%;
+  --adm-ember-x: 0%;
+  --adm-ember-w: 40%;
+}
+
+.adm-services {
+  --adm-glow-height: 36%;
+  --adm-glow-max: 176px;
+  --adm-glow-opacity: 0.9;
+  --adm-corner-opacity: 0.3;
+  --adm-bloom-x: 34%;
+  --adm-bloom-w: 54%;
+  --adm-bloom-h: 40%;
+  --adm-ember-x: 100%;
+  --adm-ember-w: 42%;
+}
+
+.adm-recent {
+  --adm-glow-height: 37%;
+  --adm-glow-max: 184px;
+  --adm-glow-opacity: 0.88;
+  --adm-corner-opacity: 0.28;
+  --adm-bloom-x: 68%;
+  --adm-bloom-w: 54%;
+  --adm-bloom-h: 38%;
+  --adm-ember-x: 0%;
+  --adm-ember-w: 42%;
+}
+
+.adm-enquiries {
+  --adm-glow-height: 30%;
+  --adm-glow-max: 160px;
+  --adm-glow-opacity: 0.78;
+  --adm-corner-opacity: 0.26;
+  --adm-bloom-x: 74%;
+  --adm-bloom-w: 46%;
+  --adm-bloom-h: 38%;
+  --adm-ember-x: 4%;
+  --adm-ember-w: 36%;
+  --adm-ember-h: 50%;
+}
+
+.adm-card {
+  --adm-glow-height: 40%;
+  --adm-glow-max: 130px;
+  --adm-glow-opacity: 0.3;
+  --adm-corner-opacity: 0.16;
+  --adm-drift-duration: 36s;
+  --adm-drift-delay: -8s;
+  --adm-bloom-x: 80%;
+  --adm-bloom-y: 90%;
+  --adm-bloom-w: 46%;
+  --adm-bloom-h: 40%;
+  --adm-ember-x: 10%;
+  --adm-ember-y: 102%;
+  --adm-ember-w: 38%;
+  --adm-ember-h: 52%;
+}
+
+.adm-activecard {
+  --adm-glow-height: 52%;
+  --adm-glow-max: 160px;
+  --adm-glow-opacity: 0.68;
+  --adm-corner-opacity: 0.24;
+  --adm-bloom-x: 72%;
+  --adm-ember-x: 2%;
+}
+
+.adm-actioncard {
+  --adm-glow-height: 48%;
+  --adm-glow-max: 140px;
+  --adm-glow-opacity: 0.28;
+  --adm-corner-opacity: 0.18;
+}
+
+/* Shared card atmosphere. A slow drifting red corner wash sits above a
+   three-zone horizon: saturated brand red at the base, a soft white and pale
+   pink illumination above it, then a dark crimson transition into the black
+   panel. Only opacity and transform animate. */
 .adm-kpi::before,
 .adm-panel::before,
 .adm-card::before {
   content: '';
   position: absolute;
   z-index: 0;
-  top: -64px;
-  right: -48px;
-  width: min(82%, 360px);
-  height: min(155%, 280px);
-  background: var(--adm-card-ambient);
+  top: -72px;
+  right: -42px;
+  width: min(74%, 330px);
+  height: min(150%, 270px);
+  background: var(--adm-ambient-light);
   pointer-events: none;
-  opacity: 0.58;
-  transform: translate3d(-10%, 8%, 0);
-  animation: adm-card-drift 28s ease-in-out infinite alternate;
+  opacity: var(--adm-corner-opacity, 0.4);
+  transform: translate3d(-8%, 6%, 0);
+  animation: adm-card-drift var(--adm-drift-duration, 34s) ease-in-out var(--adm-drift-delay, 0s) infinite alternate;
   transition: opacity 0.5s var(--adm-ease);
 }
 
@@ -1645,10 +1860,19 @@
   animation-delay: calc(var(--i, 0) * -5.2s);
 }
 
-.adm-panel:nth-of-type(2n)::before,
-.adm-card:nth-of-type(2n)::before {
+.adm-statuspanel::before {
   animation-delay: -11s;
   animation-duration: 34s;
+}
+
+.adm-recent::before {
+  animation-delay: -19s;
+  animation-duration: 37s;
+}
+
+.adm-card:nth-of-type(2n)::before {
+  animation-delay: -12s;
+  animation-duration: 39s;
 }
 
 .adm-kpi::after,
@@ -1657,53 +1881,131 @@
   content: '';
   position: absolute;
   z-index: 0;
-  left: 4%;
-  right: 4%;
-  bottom: -96px;
-  height: 190px;
-  background: var(--adm-glow);
-  filter: blur(24px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(var(--adm-glow-height, 52%), var(--adm-glow-max, 210px));
+  background:
+    /* Zone A — saturated brand-red horizon over the bright bloom */
+    linear-gradient(0deg,
+      rgba(var(--adm-bloom-red-rgb), 0.99) 0%,
+      rgba(240, 60, 52, 0.98) 2.5%,
+      rgba(var(--adm-bloom-red-rgb), 0.9) 6%,
+      rgba(var(--adm-bloom-red-rgb), 0.64) 10.5%,
+      rgba(var(--adm-bloom-red-rgb), 0.3) 16%,
+      rgba(var(--adm-bloom-red-rgb), 0.07) 22%,
+      rgba(var(--adm-bloom-red-rgb), 0) 29%),
+    /* Zone B — soft white/pale-pink illumination directly above the red */
+    radial-gradient(
+      var(--adm-bloom-w, 48%) var(--adm-bloom-h, 40%) at var(--adm-bloom-x, 50%) var(--adm-bloom-y, 90%),
+      rgba(255, 250, 249, 0.98) 0%,
+      rgba(var(--adm-bloom-pink-rgb), 0.97) 10%,
+      rgba(255, 214, 210, 0.92) 24%,
+      rgba(var(--adm-bloom-light-rgb), 0.78) 42%,
+      rgba(240, 68, 60, 0.46) 62%,
+      rgba(var(--adm-bloom-red-rgb), 0.16) 80%,
+      rgba(var(--adm-bloom-red-rgb), 0) 100%),
+    /* Offset light-red ember at the opposite base corner */
+    radial-gradient(
+      var(--adm-ember-w, 40%) var(--adm-ember-h, 52%) at var(--adm-ember-x, 96%) var(--adm-ember-y, 102%),
+      rgba(var(--adm-bloom-light-rgb), 0.86) 0%,
+      rgba(var(--adm-bloom-red-rgb), 0.62) 26%,
+      rgba(var(--adm-bloom-red-rgb), 0.24) 56%,
+      rgba(var(--adm-bloom-red-rgb), 0) 82%),
+    /* Zone C — dark crimson transition fading into the black panel */
+    linear-gradient(0deg,
+      rgba(var(--adm-bloom-red-rgb), 0.36) 0%,
+      rgba(var(--adm-bloom-red-rgb), 0.26) 26%,
+      rgba(201, 39, 34, 0.13) 52%,
+      rgba(201, 39, 34, 0.05) 76%,
+      rgba(180, 30, 28, 0) 100%);
   pointer-events: none;
-  opacity: 0.42;
-  transform: translateY(0);
+  opacity: var(--adm-glow-opacity, 0.8);
+  transform: scaleY(1);
+  transform-origin: center bottom;
   transition: opacity 0.45s var(--adm-ease), transform 0.45s var(--adm-ease);
 }
 
+/* KPI-only refinement: keep the warm glow low and the pale highlight small
+   and dim, so the five KPI cards stay predominantly black. Large panels keep
+   the fuller luminous horizon above unchanged. */
 .adm-kpi::after {
-  opacity: 0.48;
-}
-
-.adm-card::after {
-  left: 12%;
-  right: 12%;
-  bottom: -118px;
-  height: 170px;
-  opacity: 0.22;
+  background:
+    /* Low warm-red glow along the bottom edge */
+    linear-gradient(0deg,
+      rgba(var(--adm-bloom-red-rgb), 0.84) 0%,
+      rgba(238, 58, 50, 0.74) 2.5%,
+      rgba(var(--adm-bloom-red-rgb), 0.62) 6%,
+      rgba(var(--adm-bloom-red-rgb), 0.4) 11%,
+      rgba(var(--adm-bloom-red-rgb), 0.18) 17%,
+      rgba(var(--adm-bloom-red-rgb), 0.04) 23%,
+      rgba(var(--adm-bloom-red-rgb), 0) 30%),
+    /* Compact, dimmer pale highlight sitting just above the edge glow */
+    radial-gradient(
+      var(--adm-bloom-w, 46%) var(--adm-bloom-h, 52%) at var(--adm-bloom-x, 46%) var(--adm-bloom-y, 94%),
+      rgba(255, 244, 241, 0.56) 0%,
+      rgba(255, 224, 219, 0.5) 14%,
+      rgba(255, 194, 188, 0.36) 34%,
+      rgba(var(--adm-bloom-light-rgb), 0.2) 54%,
+      rgba(var(--adm-bloom-red-rgb), 0.09) 74%,
+      rgba(var(--adm-bloom-red-rgb), 0) 100%),
+    /* Faint offset light at the opposite base corner */
+    radial-gradient(
+      var(--adm-ember-w, 34%) var(--adm-ember-h, 64%) at var(--adm-ember-x, 100%) var(--adm-ember-y, 104%),
+      rgba(var(--adm-bloom-light-rgb), 0.44) 0%,
+      rgba(var(--adm-bloom-red-rgb), 0.28) 28%,
+      rgba(var(--adm-bloom-red-rgb), 0.1) 58%,
+      rgba(var(--adm-bloom-red-rgb), 0) 82%),
+    /* Dark crimson transition into the black card interior */
+    linear-gradient(0deg,
+      rgba(var(--adm-bloom-red-rgb), 0.2) 0%,
+      rgba(var(--adm-bloom-red-rgb), 0.14) 28%,
+      rgba(201, 39, 34, 0.07) 54%,
+      rgba(201, 39, 34, 0.025) 76%,
+      rgba(180, 30, 28, 0) 100%);
 }
 
 .adm-kpi:hover,
 .adm-panel:hover {
   transform: translateY(-2px);
-  border-color: rgba(var(--adm-accent-rgb), 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 18px 40px rgba(0, 0, 0, 0.32);
+  border-color: rgba(var(--adm-bloom-red-rgb), 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 18px 36px rgba(0, 0, 0, 0.36), 0 16px 38px -26px rgba(var(--adm-bloom-red-rgb), 0.44);
+}
+
+.adm-kpi:hover {
+  border-color: rgba(var(--adm-bloom-red-rgb), 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 36px rgba(0, 0, 0, 0.34), 0 16px 38px -26px rgba(var(--adm-bloom-red-rgb), 0.3);
+}
+
+.adm-kpi:hover::before {
+  opacity: calc(var(--adm-corner-opacity, 0.22) + 0.08);
+}
+
+.adm-kpi:hover::after {
+  opacity: calc(var(--adm-glow-opacity, 0.8) + 0.06);
 }
 
 .adm-card:hover {
-  border-color: rgba(var(--adm-accent-rgb), 0.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 20px 44px rgba(0, 0, 0, 0.24);
+  border-color: rgba(var(--adm-bloom-red-rgb), 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 38px rgba(0, 0, 0, 0.28), 0 14px 34px -28px rgba(var(--adm-bloom-red-rgb), 0.32);
 }
 
 .adm-kpi:hover::before,
 .adm-panel:hover::before,
 .adm-card:hover::before {
-  opacity: 0.9;
+  opacity: calc(var(--adm-corner-opacity, 0.4) + 0.14);
 }
 
 .adm-kpi:hover::after,
-.adm-panel:hover::after,
-.adm-card:hover::after {
-  opacity: 0.66;
-  transform: translateY(-3px);
+.adm-panel:hover::after {
+  opacity: calc(var(--adm-glow-opacity, 0.8) + 0.1);
+  transform: scaleY(1.04);
+}
+
+/* Dense detail and pricing cards keep only the drifting corner wash; form
+   content must never sit inside a warm horizon band. */
+.adm-card::after {
+  display: none;
 }
 
 .adm-kpi > * {
@@ -1833,8 +2135,8 @@
   min-width: 2px;
   max-width: 20px;
   border-radius: 4px 4px 2px 2px;
-  background: linear-gradient(180deg, var(--adm-accent-light) 0%, var(--adm-accent) 46%, var(--adm-accent-deep) 100%);
-  box-shadow: 0 0 12px rgba(var(--adm-accent-rgb), 0.22);
+  background: var(--adm-bar-gradient);
+  box-shadow: var(--adm-bar-shadow);
   transform-origin: center bottom;
   animation: adm-bar-rise 0.7s var(--adm-ease) both;
   animation-delay: calc(var(--i, 0) * 22ms + 200ms);
@@ -1853,8 +2155,8 @@
   height: 10px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  background: rgba(18, 9, 5, 0.32);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .adm-meter__seg {
@@ -1865,7 +2167,8 @@
 }
 
 .adm-meter__seg--accent {
-  background: linear-gradient(90deg, var(--adm-accent-bright), var(--adm-accent));
+  background: linear-gradient(90deg, var(--adm-accent-deep), var(--adm-accent) 58%, var(--adm-coral));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .adm-meter__seg--amber {
@@ -1906,10 +2209,14 @@
   border: 1px solid var(--adm-line);
   border-radius: var(--adm-radius);
   background: var(--adm-card-wash), var(--adm-panel-bg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 20px 46px rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 22px 46px rgba(0, 0, 0, 0.34);
   animation: adm-rise 0.6s var(--adm-ease) backwards;
   animation-delay: 0.22s;
   transition: transform 0.35s var(--adm-ease), border-color 0.35s var(--adm-ease), box-shadow 0.35s var(--adm-ease);
+}
+
+.adm-trendpanel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 24px 48px rgba(0, 0, 0, 0.38), 0 18px 44px -32px rgba(var(--adm-accent-rgb), 0.34);
 }
 
 .adm-panel > * {
@@ -1948,10 +2255,11 @@
   flex: none;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(var(--adm-accent-rgb), 0.18);
+  border: 1px solid rgba(var(--adm-accent-rgb), 0.17);
   border-radius: 11px;
-  background: rgba(var(--adm-accent-rgb), 0.085);
+  background: linear-gradient(180deg, rgba(var(--adm-coral-rgb), 0.1) 0%, rgba(var(--adm-accent-rgb), 0.06) 100%);
   color: var(--adm-accent-bright);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
 }
 
 .adm-panel__heading h2 {
@@ -1988,8 +2296,44 @@
   line-height: 1.55;
 }
 
-.adm-panel__foot-dim {
-  color: var(--adm-text-dim);
+/* Footers sit directly on the luminous red base and pale bloom, so they use
+   pale warm ink with a dark halo to stay crisp over red and pink alike. */
+.adm-panel__foot:not(.adm-panel__foot--note) {
+  border-top-color: rgba(255, 238, 234, 0.34);
+  color: #fffaf8;
+  text-shadow: 0 1px 2px rgba(22, 2, 4, 0.95), 0 0 8px rgba(22, 2, 4, 0.9), 0 0 16px rgba(22, 2, 4, 0.65);
+}
+
+.adm-panel__foot:not(.adm-panel__foot--note) .adm-panel__foot-dim {
+  color: rgba(255, 245, 242, 0.95);
+}
+
+.adm-panel__foot:not(.adm-panel__foot--note) .adm-inlinebtn {
+  color: #fffaf8;
+  text-decoration-color: rgba(255, 247, 245, 0.7);
+}
+
+.adm-panel__foot:not(.adm-panel__foot--note) .adm-inlinebtn:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+.adm-enquiries .adm-pagination {
+  border-top-color: rgba(255, 238, 234, 0.32);
+}
+
+.adm-enquiries .adm-pagination__info {
+  color: #fffaf8;
+  text-shadow: 0 1px 2px rgba(22, 2, 4, 0.95), 0 0 8px rgba(22, 2, 4, 0.9), 0 0 16px rgba(22, 2, 4, 0.65);
+}
+
+/* Keep pagination controls crisp over the luminous base: solid dark pills
+   instead of translucent buttons that blend into the red bloom. */
+.adm-enquiries .adm-pagination .adm-btn--ghost:disabled {
+  opacity: 0.82;
+  background: #170c0d;
+  border-color: rgba(255, 220, 216, 0.16);
+  color: #f7dad6;
 }
 
 .adm-panel__actionrow {
@@ -2025,7 +2369,7 @@
   padding: 4px;
   border: 1px solid var(--adm-line);
   border-radius: 999px;
-  background: #0c0b09;
+  background: #08080a;
 }
 
 .adm-seg__btn {
@@ -2046,8 +2390,8 @@
 }
 
 .adm-seg__btn.is-active {
-  background: #211d18;
-  border-color: rgba(255, 255, 255, 0.07);
+  background: #19171c;
+  border-color: rgba(255, 255, 255, 0.075);
   color: #fff7ee;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 4px 10px rgba(0, 0, 0, 0.3);
 }
@@ -2079,12 +2423,30 @@
   overflow: visible;
 }
 
+/* Thin dark halo keeps light axis labels readable where the warm horizon
+   glow rises behind the lower chart edge. */
+.adm-trend__svg text {
+  paint-order: stroke;
+  stroke: rgba(5, 5, 6, 0.78);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+
 .adm-trend__bar {
+  filter: drop-shadow(0 3px 6px rgba(var(--adm-crimson-rgb), 0.45));
   transform-box: fill-box;
   transform-origin: center bottom;
   animation: adm-bar-rise 0.75s var(--adm-ease) both;
   animation-delay: calc(var(--i, 0) * 26ms + 80ms);
-  transition: fill 0.2s var(--adm-ease);
+  transition: fill 0.2s var(--adm-ease), filter 0.2s var(--adm-ease);
+}
+
+.adm-trend__bar.is-active {
+  filter: drop-shadow(0 0 9px rgba(var(--adm-accent-rgb), 0.38)) drop-shadow(0 4px 8px rgba(var(--adm-crimson-rgb), 0.5));
+}
+
+.adm-trend__active-col {
+  fill: rgba(var(--adm-accent-rgb), 0.055);
 }
 
 .adm-trend__hit {
@@ -2105,7 +2467,7 @@
   padding: 8px 14px;
   border: 1px solid var(--adm-line);
   border-radius: 999px;
-  background: rgba(13, 12, 10, 0.86);
+  background: rgba(8, 8, 10, 0.88);
   font-size: 12px;
   color: var(--adm-text-soft);
   white-space: nowrap;
@@ -2120,7 +2482,7 @@
   transform: translateX(-50%);
   border: 1px solid var(--adm-line-strong);
   border-radius: 13px;
-  background: rgba(24, 21, 17, 0.97);
+  background: rgba(14, 14, 17, 0.97);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
   pointer-events: none;
   animation: adm-tip-in 0.16s var(--adm-ease) both;
@@ -2379,8 +2741,8 @@
   height: 100%;
   min-width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--adm-accent-deep) 0%, var(--adm-accent) 55%, var(--adm-accent-bright) 100%);
-  box-shadow: 0 0 14px rgba(var(--adm-accent-rgb), 0.28);
+  background: var(--adm-fill-gradient);
+  box-shadow: var(--adm-fill-glow);
   transform-origin: left center;
   animation: adm-grow-x 0.9s var(--adm-ease) both;
   animation-delay: calc(var(--i, 0) * 80ms + 140ms);
@@ -2830,8 +3192,8 @@
   overflow: hidden;
   border: 1px solid var(--adm-line);
   border-radius: 20px;
-  background: var(--adm-card-wash), var(--adm-panel-bg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 18px 40px rgba(0, 0, 0, 0.18);
+  background: var(--adm-card-wash), var(--adm-card-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 18px 40px rgba(0, 0, 0, 0.24);
   transition: border-color 0.35s var(--adm-ease), box-shadow 0.35s var(--adm-ease);
 }
 
@@ -3397,8 +3759,9 @@
 
 .adm-activecard {
   background:
-    radial-gradient(120% 100% at 100% 0%, rgba(var(--adm-accent-rgb), 0.11), transparent 62%),
-    linear-gradient(180deg, #15120f 0%, #0f0d0b 100%) !important;
+    var(--adm-surface-sheen),
+    radial-gradient(95% 80% at 100% 0%, rgba(var(--adm-coral-rgb), 0.08) 0%, rgba(var(--adm-accent-rgb), 0.035) 34%, transparent 68%),
+    linear-gradient(180deg, #111014 0%, #0a0a0c 54%, #070708 100%) !important;
 }
 
 .adm-activecard__top {
@@ -3587,6 +3950,14 @@
   .adm-charts,
   .adm-lower {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Once the panels stack, they no longer stretch to a shared row height.
+     Reserve enough base space to keep legends and notes above the luminous
+     red bloom, as they are in the two-column desktop layout. */
+  .adm-panel.adm-statuspanel,
+  .adm-panel.adm-services {
+    padding-bottom: 100px;
   }
 
   .adm-pricing {

@@ -78,14 +78,17 @@ export function TrendChart({ buckets = [], refreshing = false }) {
       >
         <defs>
           <linearGradient id="admTrendBar" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--adm-accent-light)" />
-            <stop offset="48%" stopColor="var(--adm-accent)" />
+            <stop offset="0%" stopColor="var(--adm-coral)" />
+            <stop offset="14%" stopColor="var(--adm-accent-light)" />
+            <stop offset="54%" stopColor="var(--adm-accent)" />
             <stop offset="100%" stopColor="var(--adm-accent-deep)" />
           </linearGradient>
           <linearGradient id="admTrendBarActive" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--adm-accent-bright)" />
-            <stop offset="45%" stopColor="var(--adm-accent-light)" />
-            <stop offset="100%" stopColor="var(--adm-accent)" />
+            <stop offset="0%" stopColor="var(--adm-accent-pale)" />
+            <stop offset="16%" stopColor="var(--adm-coral)" />
+            <stop offset="48%" stopColor="var(--adm-accent-light)" />
+            <stop offset="82%" stopColor="var(--adm-accent)" />
+            <stop offset="100%" stopColor="var(--adm-accent-deep)" />
           </linearGradient>
         </defs>
 
@@ -98,7 +101,7 @@ export function TrendChart({ buckets = [], refreshing = false }) {
                 x2={width - pad.right}
                 y1={y}
                 y2={y}
-                stroke={tick === 0 ? 'rgba(244,239,231,0.14)' : 'rgba(244,239,231,0.07)'}
+                stroke={tick === 0 ? 'rgba(244,239,231,0.16)' : 'rgba(244,239,231,0.075)'}
                 strokeDasharray={tick === 0 ? undefined : '3 5'}
               />
               <text
@@ -106,7 +109,7 @@ export function TrendChart({ buckets = [], refreshing = false }) {
                 y={y + 3.5}
                 textAnchor="end"
                 fontSize="10.5"
-                fill="#8d857b"
+                fill="#9c9792"
               >
                 {tick}
               </text>
@@ -121,7 +124,7 @@ export function TrendChart({ buckets = [], refreshing = false }) {
             width={Math.max(4, slot - 2)}
             height={innerH + 8}
             rx={9}
-            fill="rgba(255,255,255,0.04)"
+            className="adm-trend__active-col"
           />
         ) : null}
 
@@ -137,7 +140,7 @@ export function TrendChart({ buckets = [], refreshing = false }) {
             <g key={bucket.key}>
               {value > 0 ? (
                 <rect
-                  className="adm-trend__bar"
+                  className={`adm-trend__bar${isActive ? ' is-active' : ''}`}
                   x={cx - barW / 2}
                   y={barTop}
                   width={barW}
@@ -153,7 +156,7 @@ export function TrendChart({ buckets = [], refreshing = false }) {
                   width={barW}
                   height={3}
                   rx={1.5}
-                  fill="rgba(244,239,231,0.13)"
+                  fill="rgba(244,239,231,0.15)"
                 />
               )}
               {showLabel ? (
@@ -163,7 +166,7 @@ export function TrendChart({ buckets = [], refreshing = false }) {
                     y={baseY + 19}
                     textAnchor="middle"
                     fontSize="10.5"
-                    fill={isActive ? '#f4efe7' : '#8d857b'}
+                    fill={isActive ? '#f4efe7' : '#9c9792'}
                   >
                     {bucket.label}
                   </text>
@@ -173,7 +176,7 @@ export function TrendChart({ buckets = [], refreshing = false }) {
                       y={baseY + 32}
                       textAnchor="middle"
                       fontSize="9.5"
-                      fill="rgba(244,239,231,0.34)"
+                      fill="rgba(244,239,231,0.52)"
                     >
                       {bucket.year}
                     </text>
@@ -294,7 +297,7 @@ export function StatusDonut({ breakdown = [], total = 0, onSelectStatus }) {
             cy={center}
             r={radius}
             fill="none"
-            stroke="rgba(244,239,231,0.07)"
+            stroke="rgba(244,239,231,0.085)"
             strokeWidth={stroke}
           />
           <g transform={`rotate(-90 ${center} ${center})`} className="adm-donut__ring">
